@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src https://*.supabase.co blob:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src https://*.supabase.co https://cdn.jsdelivr.net blob: data:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self' blob:">
 <title>Metal Chinês · Recebimento de Bobinas</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1A1A1A">
@@ -220,6 +220,24 @@ body.inrec main{padding-bottom:calc(var(--nav) + 100px + env(safe-area-inset-bot
 @media(min-width:1600px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#dl,#hl{grid-template-columns:repeat(3,minmax(0,1fr))}.ph{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
 @media(min-width:1400px){.hlay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}}
 @media print{@page{margin:12mm}#rep table.rt td:first-child{white-space:nowrap}#rep .rf-cap{display:flex;align-items:center;gap:10px;border-bottom:3px solid #333;padding-bottom:8px;margin-bottom:10px}#rep .rf-sw{width:22px;height:22px;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}#rep .rf-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}#rep .rf-k div{border:1px solid #999;border-radius:6px;padding:6px 8px}#rep .rf-k b{display:block;font-size:18px}#rep .rf-rec{break-before:page}#rep .rf-rec h2{font-size:16px;margin:0 0 6px;border-bottom:2px solid #333;padding-bottom:4px}#rep .rf-d{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:8px}#rep .rf-d td{padding:2px 6px}#rep .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rep .g3 figure{margin:0;break-inside:avoid}#rep .g3 img{width:100%;height:150px;object-fit:cover;border:1px solid #999}#rep .g3 figure.av img{border:3px solid #E8890C}#rep figcaption{font-size:10px}body>*:not(#rep){display:none!important}#rep{display:block!important;font-size:12px}#rep .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#rep figure{margin:0;break-inside:avoid}#rep img{width:100%;height:220px;object-fit:contain;border:1px solid #999}#rep td{padding:3px 8px;border-bottom:1px solid #ccc}#rep h1{font-size:18px;margin:0 0 4px}#rep h3{margin:16px 0 6px}#rep p{margin:0 0 10px;color:#444}#rep table.rt{width:100%;border-collapse:collapse;margin-bottom:8px}#rep th{text-align:left;padding:4px 8px;background:#eee;border-bottom:2px solid #333}#rep tfoot td{font-weight:700;border-top:2px solid #333}#rep tr.sub td{background:#f6f6f6;font-style:italic}#rep .n{text-align:right}}
+.espc{border:1px solid var(--ln);border-left:4px solid #7A5BC4;border-radius:10px;padding:12px;margin:12px 0 4px;background:#FBFAFE}
+.espc.off{border-left-color:var(--g);background:var(--bg);font-size:13.5px;color:var(--m)}
+.espc .eh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.espc .eh b{font-size:14px}
+.etag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ln2);color:var(--m);white-space:nowrap}
+.etag.ok{background:var(--okb);color:var(--ok)}.etag.ocr,.etag.ld{background:#EFE9FA;color:#5B3FA0}
+.spin{width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.espg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.espg{grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);align-items:end}}
+.espg .f{margin:0}.ecl button{font-weight:800;font-size:15px}.espc .st{margin-top:8px}.espc .eb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.espc .eb .btn{width:auto}
+.ek{margin-bottom:14px}.egrid{display:grid;gap:18px}@media(min-width:900px){.egrid{grid-template-columns:1fr 1fr}}
+.egrid h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--m)}.egrid h4 small{text-transform:none;letter-spacing:0;font-weight:400}
+.eleg{display:flex;gap:14px;font-size:12.5px;color:var(--m);margin-bottom:8px}.eleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.erow{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;margin-bottom:7px}.erow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.erow>b{text-align:right}
+.ebar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--ln2)}.ebar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}.ebar.vz i{color:var(--g);font-weight:400;flex:1}
+.ecls{color:var(--m)!important;font-weight:400!important}
+.tw{overflow-x:auto;margin-top:14px}.et{width:100%;border-collapse:collapse;font-size:13px}.et th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--m);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--ln)}
+.et td{padding:8px;border-bottom:1px solid var(--ln2);vertical-align:middle}.et .n{text-align:right;white-space:nowrap}.et td small{display:block;color:var(--m);font-size:11.5px}.esl tbody tr{cursor:pointer}.esl tbody tr:hover{background:var(--bg)}
+.esbx{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.esbx .btn{width:auto}
+.ecb{display:inline-block;min-width:24px;text-align:center;color:#fff;font-weight:800;border-radius:6px;padding:2px 6px}
 </style></head><body>
 <header><div class="brand"><img src="data:image/png;base64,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" alt="Metal Chinês"><div><h1>Metal Chinês</h1><small>Recebimento de bobinas<span id="me"></span></small></div></div><button id="inst" class="inst" hidden>Instalar</button>
 <nav hidden><button data-v="home"><i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg></i>Início</button><button data-v="dash"><i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M11 20V4"/><path d="M18 20v-7"/><path d="M3 20h18"/></svg></i>Painel</button><button data-v="hist"><i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></i>Histórico</button><button data-v="out"><i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></i>Sair</button></nav></header>
@@ -255,6 +273,7 @@ body.inrec main{padding-bottom:calc(var(--nav) + 100px + env(safe-area-inset-bot
  <div class="kpis" id="kp"></div>
  <div class="dgrid">
   <div class="card dspan"><h3>Leitura do período <small>gerada automaticamente</small></h3><ul class="ins" id="ins"></ul></div>
+  <div class="card dspan" id="c_es"><h3>📏 Controle de espessura <small>lido das etiquetas das bobinas</small></h3><div id="g_es"></div></div>
   <div class="card dspan"><h3 id="evt">Recebimentos por dia</h3><div class="leg"><span><i class="c1"></i>Sem avaria</span><span><i class="c2"></i>Com avaria</span><span><i class="c3"></i>Em andamento</span></div><div class="cols" id="ch"></div></div>
   <div class="card"><h3>Tempo de ciclo <small>abertura → finalização</small></h3><div id="g_tc"></div></div>
   <div class="card"><h3>Por fornecedor <small>taxa de avaria por bobina</small></h3><div id="g_fo"></div></div>
@@ -290,9 +309,9 @@ body.inrec main{padding-bottom:calc(var(--nav) + 100px + env(safe-area-inset-bot
  </div></div>
  <div class="card" id="c2"><h2><span class="n">2</span>Registro fotográfico</h2><b id="cnt">EVIDÊNCIAS 0/10</b><div class="bar" id="bar"><i></i></div><div class="msg" id="pm"></div>
 <h3 class="sub sub-first">Dados da carreta</h3><div class="ph" id="ph-trk"></div>
-<h3 class="sub">Vistoria — Bobina 1</h3><div class="ph" id="ph-b1"></div>
+<h3 class="sub">Vistoria — Bobina 1</h3><div class="ph" id="ph-b1"></div><div id="esp1"></div>
 <div class="av-block"><label class="f">A bobina 1 apresenta avaria?</label><div class="seg"><button class="yes" data-av1="1">SIM</button><button class="no" data-av1="0">NÃO</button></div><div id="avt1" class="avt" hidden>📸 Com avaria, a foto da avaria é obrigatória.</div><div id="avf1" class="avf"></div></div>
-<div id="sec-b2" hidden><h3 class="sub">Vistoria — Bobina 2</h3><div class="ph" id="ph-b2"></div>
+<div id="sec-b2" hidden><h3 class="sub">Vistoria — Bobina 2</h3><div class="ph" id="ph-b2"></div><div id="esp2"></div>
 <div class="av-block"><label class="f">A bobina 2 apresenta avaria?</label><div class="seg"><button class="yes" data-av2="1">SIM</button><button class="no" data-av2="0">NÃO</button></div><div id="avt2" class="avt" hidden>📸 Com avaria, a foto da avaria é obrigatória.</div><div id="avf2" class="avf"></div></div>
 </div>
 </div>
@@ -449,6 +468,7 @@ async function ver(id,foco){
  $("#vwt").textContent=r.codigo_recebimento;$("#vws").textContent=dt(r.data_hora)+" · "+(c?"Concluído":"Em andamento");
  const dados=[["Usuário",r.usuario],["Origem",r.origem],["Transportadora",r.transportadora],["Quantidade",(r.quantidade_bobinas||0)+" bobina(s)"],["Avaria",avB(r)?avQuais(r)+" ("+avB(r)+" bobina"+(avB(r)>1?"s":"")+")":r.avaria==null?"—":"NÃO"],["Clima",r.clima&&CL[r.clima]?CL[r.clima][0]+" "+CL[r.clima][1]:"—"],["Período",diaNoite(r.data_hora)],["Finalizado em",r.finalized_at?dt(r.finalized_at):"—"],["Observações",r.observacoes]];
  $("#vwc").innerHTML=`<div class="card"><dl><dt>Nota fiscal</dt><dd><span class="nfEdit"><input id="vwnf" value="${esc(r.nota_fiscal||"")}" placeholder="Número da NF" inputmode="numeric"><button type="button" id="vwnfSalvar" class="btn sm">Salvar</button></span><small id="vwnfSt" class="st"></small></dd>${temForn(r)?`<dt>Fornecedor</dt><dd><div class="seg" id="vwfo">${["Xiamen","Nanshan"].map(f=>`<button type="button" data-fo="${f}" class="${r.fornecedor==f?"on":""}"><span class="fsw" style="background:${FORN[f].cor}"></span><span>${f.toUpperCase()}<small>embalagem ${FORN[f].emb}</small></span></button>`).join("")}</div><small id="vwfoSt" class="st"></small></dd>`:""}${dados.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||"—")}</dd>`).join("")}</dl></div>
+  <div class="card"><h3>📏 Controle de espessura</h3><div id="vwes"><div class="vazio">Carregando...</div></div></div>
   <div class="card"><h3>Fotos (${lista.length})</h3>${lista.length?`<div class="vg">${lista.map((e,i)=>`<figure data-u="${esc(e.url)}" class="${e.tipo_evidencia=="avaria"||e.tipo_evidencia=="avaria-b2"?"av":""}">${e.url?`<img src="${esc(e.url)}" alt="${esc(NOMES[e.tipo_evidencia]||e.tipo_evidencia)}" loading="lazy">`:'<div class="sf">Foto indisponível</div>'}<figcaption>${esc(NOMES[e.tipo_evidencia]||e.tipo_evidencia)}</figcaption></figure>`).join("")}</div>`:'<div class="vazio">Nenhuma foto registrada.</div>'}</div>
   <div class="acts2"><button class="btn ghost" id="vwe">${ICO.edit} ${c?"Editar (reabre)":"Continuar"}</button><button class="btn" id="vwf">Fechar</button></div>
   <button class="btn del sm" id="vwd" style="margin-top:10px">${ICO.trash} Excluir recebimento</button>`;
@@ -458,6 +478,7 @@ async function ver(id,foco){
   if(error||!up||!up.length){st.textContent="Não salvou: "+(error?error.message:"o banco bloqueou a alteração");st.className="st er";return}
   r.fornecedor=f;$$("#vwfo [data-fo]").forEach(x=>x.classList.toggle("on",x.dataset.fo==f));st.textContent="✓ Salvo";st.className="st ok";
   [H,DD].forEach(L=>(L||[]).forEach(x=>{if(String(x.id)==String(id))x.fornecedor=f}))});
+ const vr=()=>espDraw($("#vwes"),id,espNB(r),vr);espRec(id).then(vr);
  $("#vwe").onclick=()=>{fecharVer();editar(id)};$("#vwf").onclick=fecharVer;$("#vwd").onclick=()=>{fecharVer();excluir(id,r.codigo_recebimento)};
  $("#vwnfSalvar").onclick=async()=>{
   const v=$("#vwnf").value.trim(),btn=$("#vwnfSalvar"),st=$("#vwnfSt"),t0=btn.textContent;
@@ -589,7 +610,7 @@ function drawDash(a,b){
  const lista=DFt?DD.filter(r=>ROT[DFt.k](r)==DFt.v):DD;
  const nomeF=DFt?(DFt.k=="dia"?DFt.v.slice(8,10)+"/"+DFt.v.slice(5,7):DFt.k=="mes"?MESES[+DFt.v.slice(5,7)-1]+"/"+DFt.v.slice(0,4):DFt.v):"";
  $("#lt").textContent=DFt?`Recebimentos: ${nomeF} (${lista.length})`:`Recebimentos do período (${lista.length})`;$("#lc").hidden=!DFt;
- $("#dl").innerHTML=lista.slice(0,200).map(rowH).join("")||'<div class="vazio">Nenhum recebimento.</div>';bindRows("#dl")}
+ $("#dl").innerHTML=lista.slice(0,200).map(rowH).join("")||'<div class="vazio">Nenhum recebimento.</div>';bindRows("#dl");espDash()}
 $$("#per button").forEach(x=>x.onclick=()=>{DP=x.dataset.per;$$("#per button").forEach(y=>y.classList.toggle("on",y==x));$("#dts").hidden=DP!="custom";
  if(DP=="custom"&&!$("#d1").value){const h=new Date();$("#d2").value=dia(h);h.setDate(h.getDate()-6);$("#d1").value=dia(h)}loadDash()});
 $("#d1").onchange=$("#d2").onchange=()=>loadDash();
@@ -717,6 +738,7 @@ function resumoRelForn(){const L=RF.L,bob=L.reduce((s,r)=>s+(+r.quantidade_bobin
  $("#rfpdf").disabled=!L.length;$("#rfmsg").textContent=L.length?"":"Nenhum recebimento deste fornecedor no período."}
 async function gerarRelForn(){const L=RF.L;if(!L.length)return;const btn=$("#rfpdf"),t0=btn.innerHTML;btn.disabled=true;btn.textContent="Preparando...";
  try{
+  await espCarregar();const eL=r=>ESPOK?espNB(r).map(b=>["Espessura bobina "+b,espResumo(r,b)||"sem leitura"]):[];
   const fotos=rfFotos(),ps=fotos.map(e=>e.storage_path),urls={};
   for(let i=0;i<ps.length;i+=100){const {data:sg}=await sb.storage.from(B).createSignedUrls(ps.slice(i,i+100),3600);(sg||[]).forEach(x=>urls[x.path]=x.signedUrl)}
   const F=FORN[RF.f],bob=L.reduce((s,r)=>s+(+r.quantidade_bobinas||0),0),bav=L.reduce((s,r)=>s+avB(r),0),
@@ -729,8 +751,10 @@ async function gerarRelForn(){const L=RF.L;if(!L.length)return;const btn=$("#rfp
    <p>Notas fiscais: <b>${g.length}</b> · Transportadoras: <b>${esc(trs)}</b> · Fotos neste relatório: <b>${fotos.length}</b>${RF.fot=="avarias"?" (somente avarias)":""}</p>
    <h3>Resumo por nota fiscal</h3><table class="rt"><thead><tr><th>Nota fiscal</th><th class="n">Recebimentos</th><th class="n">Bobinas</th><th class="n">Avariadas</th></tr></thead><tbody>${g.map(x=>`<tr><td><b>${esc(x.nf)}</b></td><td class="n">${x.recs.length}</td><td class="n">${x.bob}</td><td class="n">${x.av}</td></tr>`).join("")}</tbody>
    <tfoot><tr><td>TOTAL</td><td class="n">${L.length}</td><td class="n">${bob}</td><td class="n">${bav}</td></tr></tfoot></table>
+   ${ESPOK?(()=>{const EB=espBobs(L),K=espStats(EB);return `<h3>Controle de espessura</h3><p>Bobinas com leitura: <b>${K.lid}/${K.n}</b> · Classe L: <b>${K.cl.L}</b> · M: <b>${K.cl.M}</b> · H: <b>${K.cl.H}</b> · Espessura média: <b>${K.med==null?"—":mm(K.med)}</b>${K.min!=null?" (faixa "+mm(K.min,0)+" a "+mm(K.max)+")":""}</p>
+    <table class="rt"><thead><tr><th>Recebimento</th><th>Data</th><th>NF</th><th class="n">Bob.</th><th>Classe</th><th class="n">Espessura</th><th>Lote (Coil No.)</th></tr></thead><tbody>${EB.map(p=>{const x=p.x||{};return `<tr><td>${esc(p.r.codigo_recebimento)}</td><td>${dBR(new Date(p.r.data_hora))}</td><td>${esc(p.r.nota_fiscal||"—")}</td><td class="n">${p.b}</td><td>${esc(x.classe||"—")}</td><td class="n">${x.espessura_mm!=null?mm(x.espessura_mm):"—"}</td><td>${esc(x.lote||"—")}</td></tr>`}).join("")}</tbody></table>`})():""}
    <h3>Recebimentos</h3><table class="rt"><thead><tr><th>Recebimento</th><th>Data/hora</th><th>NF</th><th class="n">Bob.</th><th>Avaria</th><th>Transportadora</th><th>Clima</th><th>Responsável</th></tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r.codigo_recebimento)}</td><td>${dt(r.data_hora)}</td><td>${esc(r.nota_fiscal||"—")}</td><td class="n">${+r.quantidade_bobinas||0}</td><td>${avB(r)?esc(avQuais(r)):"Não"}</td><td>${esc(r.transportadora||"—")}</td><td>${esc(clima(r))}</td><td>${esc(r.usuario||"—")}</td></tr>`).join("")}</tbody></table>
-   ${L.map(r=>{const fr=fx(r),d=[["Data/hora",dt(r.data_hora)],["Nota fiscal",r.nota_fiscal||"—"],["Fornecedor",fornTxt(r)],["Origem",r.origem||"—"],["Transportadora",r.transportadora||"—"],["Bobinas",+r.quantidade_bobinas||0],["Avaria bobina 1",r.avaria==null?"—":sim(r.avaria)?"SIM":"NÃO"],...(r.tem_bobina2?[["Avaria bobina 2",sim(r.avaria_b2)?"SIM":"NÃO"]]:[]),["Clima",clima(r)],["Período",diaNoite(r.data_hora)],["Responsável",r.usuario||"—"],["Finalizado em",r.finalized_at?dt(r.finalized_at):"Em andamento"]],h=Math.ceil(d.length/2),tb=x=>`<table>${x.map(([k,v])=>`<tr><td><b>${k}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`;
+   ${L.map(r=>{const fr=fx(r),d=[["Data/hora",dt(r.data_hora)],["Nota fiscal",r.nota_fiscal||"—"],["Fornecedor",fornTxt(r)],["Origem",r.origem||"—"],["Transportadora",r.transportadora||"—"],["Bobinas",+r.quantidade_bobinas||0],["Avaria bobina 1",r.avaria==null?"—":sim(r.avaria)?"SIM":"NÃO"],...(r.tem_bobina2?[["Avaria bobina 2",sim(r.avaria_b2)?"SIM":"NÃO"]]:[]),...eL(r),["Clima",clima(r)],["Período",diaNoite(r.data_hora)],["Responsável",r.usuario||"—"],["Finalizado em",r.finalized_at?dt(r.finalized_at):"Em andamento"]],h=Math.ceil(d.length/2),tb=x=>`<table>${x.map(([k,v])=>`<tr><td><b>${k}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`;
     return `<section class="rf-rec"><h2>${esc(r.codigo_recebimento)}${avB(r)?" — ⚠️ "+esc(avQuais(r))+" com avaria":""}</h2><div class="rf-d">${tb(d.slice(0,h))}${tb(d.slice(h))}</div>${r.observacoes?`<p><b>Observações:</b> ${esc(r.observacoes)}</p>`:""}
      ${RF.fot=="nenhuma"?"":fr.length?`<div class="g3">${fr.map(e=>`<figure class="${/^avaria/.test(e.tipo_evidencia)?"av":""}"><img src="${esc(urls[e.storage_path]||"")}" alt=""><figcaption>${esc(NOMES[e.tipo_evidencia]||e.tipo_evidencia)}</figcaption></figure>`).join("")}</div>`:`<p><i>${RF.fot=="avarias"?"Sem fotos de avaria.":"Sem fotos."}</i></p>`}</section>`}).join("")}`;
   /* espera as fotos carregarem, mostrando o progresso, e abre a impressão (Salvar como PDF) */
@@ -784,7 +808,7 @@ async function openRec(id){
  R=r;E={};S={};OUT={};(ev||[]).forEach(e=>E[e.tipo_evidencia]=e);
  if(!R.usuario&&R.status!="CONCLUIDO"&&nomeU()){R.usuario=nomeU();sb.from(T).update({usuario:R.usuario}).eq("id",R.id).then(()=>{})}
  (await filaTodos()).filter(it=>it.rec==R.id).forEach(it=>{PREV[it.key]=PREV[it.key]||URL.createObjectURL(it.blob);S[it.s]=S[it.s]||"up";enviar(it.key)});
- go("rec");render();
+ go("rec");render();const rid=R.id;espRec(rid).then(()=>{if(R&&R.id==rid)espTela()});
 }
 const locked=()=>R.status=="CONCLUIDO";
 function render(){
@@ -815,7 +839,7 @@ function render(){
  $$("[data-p]").forEach(i=>i.onchange=()=>{pick(+i.dataset.p,i.files[0]);i.value=""});
  $$("[data-rt]").forEach(b=>b.onclick=()=>tentarDeNovo(b.dataset.rt));
  $$(".th").forEach(t=>t.onclick=()=>{const x=E[EV[t.dataset.i].s];if(x){$("#lbi").src=x.url;$("#lb").style.display="flex"}});
- sum();
+ sum();espTela();
  const answered=(!temForn(R)||!!R.fornecedor)&&R.avaria!=null&&R.tem_bobina2!=null&&(R.tem_bobina2!==true||R.avaria_b2!=null);
  const pend=Object.keys(S).length>0,ok=!L&&n==NF&&!pend&&answered;$("#bf").disabled=!ok;$("#bf").textContent=L?"✓ CONCLUÍDO":"FINALIZAR RECEBIMENTO";
  $("#fm").innerHTML=L?"":pend?'<span class="warn">⏫ Aguarde: fotos ainda subindo para a nuvem.</span>':n<NF?`<span class="warn">⚠️ Faltam ${NF-n} evidências obrigatórias.</span>`:temForn(R)&&!R.fornecedor?'<span class="warn">⚠️ Selecione o fornecedor (item 1).</span>':R.avaria==null?'<span class="warn">⚠️ Responda se a bobina 1 tem avaria.</span>':R.tem_bobina2==null?'<span class="warn">⚠️ Informe quantas bobinas (item 1).</span>':(R.tem_bobina2===true&&R.avaria_b2==null?'<span class="warn">⚠️ Responda se a bobina 2 tem avaria.</span>':'<span class="good">✓ Todas as evidências registradas</span>');
@@ -841,6 +865,7 @@ function chk(){syncEV();const n=EV.filter(e=>E[e.s]).length,miss=EV.filter(e=>!E
   [!!String(R.origem||"").trim()&&!!String(R.transportadora||"").trim(),"Origem e transportadora","#c1",R.transportadora||""],
   [!!String(R.nota_fiscal||"").trim(),"Nota fiscal (recomendado)","#c1",R.nota_fiscal||"opcional"],
   [n==NF&&!pend,"Fotos obrigatórias","#c2",pend?"enviando "+pend:n+"/"+NF+(miss.length&&miss.length<=3?" · faltam "+miss.map(m=>m.d).join(", "):"")],
+  ...(ESPOK!==false?[[espNB(R).every(b=>espTem(ESP[espK(R.id,b)])),"Espessura da etiqueta (recomendado)","#esp1",espNB(R).map(b=>{const x=ESP[espK(R.id,b)];return espTem(x)?"B"+b+": "+[x.classe,x.espessura_mm!=null?mm(x.espessura_mm):""].filter(Boolean).join(" · "):""}).filter(Boolean).join(" | ")||"lida da etiqueta"]]:[]),
   [R.avaria!=null,"Avaria da bobina 1","#c2",R.avaria==null?"":R.avaria?"SIM":"NÃO"],
   [R.tem_bobina2!=null,"Quantidade de bobinas","#c1",R.tem_bobina2==null?"":R.tem_bobina2?"2 bobinas":"1 bobina"],
   ...(R.tem_bobina2===true?[[R.avaria_b2!=null,"Avaria da bobina 2","#c2",R.avaria_b2==null?"":R.avaria_b2?"SIM":"NÃO"]]:[]),
@@ -878,7 +903,8 @@ async function pick(i,file){
  try{blob=await shrink(file)}catch(x){delete S[e.s];render();return toast("Não consegui ler a foto. Tire de novo.",1)}
  const key=R.id+"|"+e.s;if(PREV[key])URL.revokeObjectURL(PREV[key]);PREV[key]=URL.createObjectURL(blob);
  await filaPor({key,rec:R.id,cod:R.codigo_recebimento,s:e.s,f:e.f,d:e.d,blob,t:Date.now()});
- TENT[key]=0;S[e.s]="up";render();enviar(key)}
+ TENT[key]=0;S[e.s]="up";render();enviar(key);
+ const me=e.s.match(ETQ);if(me)espLer(R.id,me[2]?2:1,[{tipo:e.s,blob}],espTela)}
 /* erros que NÃO adiantam repetir (o banco recusou): mostra o motivo exato */
 const ERR={},WHY={};
 const rls=x=>String(x&&x.code||"")=="42501"||/row-level|security policy/i.test(String(x&&(x.message||x.error)||""));
@@ -950,7 +976,7 @@ async function fin(){
 }
 /* texto do WhatsApp — um só lugar, usado pela tela do recebimento e pelas listas */
 function txtRec(r,nEv,totEv){const c=r.clima&&CL[r.clima]?CL[r.clima][0]+" Clima: "+CL[r.clima][1].toUpperCase():"Clima: —",q=+r.quantidade_bobinas||0;
- return ["📦 RECEBIMENTO DE BOBINA METÁLICA","🆔 Recebimento: "+r.codigo_recebimento,"📅 Data/hora: "+dt(r.data_hora),...(r.nota_fiscal?["🧾 Nota fiscal: "+r.nota_fiscal]:[]),...(FORN[r.fornecedor]?["🏭 Fornecedor: "+FORN[r.fornecedor].ico+" "+fornTxt(r)]:[]),"🌎 Origem: "+(r.origem||"—"),"🚛 Transportadora: "+(r.transportadora||"—"),"📦 Quantidade: "+q+(q==1?" bobina":" bobinas"),"⚠️ Avaria bobina 1: "+(sim(r.avaria)?"SIM":"NÃO"),...(r.tem_bobina2===true?["⚠️ Avaria bobina 2: "+(sim(r.avaria_b2)?"SIM":"NÃO")]:[]),...(r.observacoes?["📝 Observações: "+r.observacoes]:[]),c,"Período: "+diaNoite(r.data_hora),"📸 Evidências: "+nEv+"/"+totEv,r.status=="CONCLUIDO"?"✅ Recebimento concluído":"⏳ Recebimento em andamento"].join("\n\n")}
+ return ["📦 RECEBIMENTO DE BOBINA METÁLICA","🆔 Recebimento: "+r.codigo_recebimento,"📅 Data/hora: "+dt(r.data_hora),...(r.nota_fiscal?["🧾 Nota fiscal: "+r.nota_fiscal]:[]),...(FORN[r.fornecedor]?["🏭 Fornecedor: "+FORN[r.fornecedor].ico+" "+fornTxt(r)]:[]),"🌎 Origem: "+(r.origem||"—"),"🚛 Transportadora: "+(r.transportadora||"—"),"📦 Quantidade: "+q+(q==1?" bobina":" bobinas"),"⚠️ Avaria bobina 1: "+(sim(r.avaria)?"SIM":"NÃO"),...(r.tem_bobina2===true?["⚠️ Avaria bobina 2: "+(sim(r.avaria_b2)?"SIM":"NÃO")]:[]),...espTxt(r),...(r.observacoes?["📝 Observações: "+r.observacoes]:[]),c,"Período: "+diaNoite(r.data_hora),"📸 Evidências: "+nEv+"/"+totEv,r.status=="CONCLUIDO"?"✅ Recebimento concluído":"⏳ Recebimento em andamento"].join("\n\n")}
 function msg(){syncEV();return txtRec(R,EV.filter(e=>E[e.s]).length,NF)}
 function copiar(t){if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t).then(()=>1,()=>copiar2(t));return Promise.resolve(copiar2(t))}
 function copiar2(t){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
@@ -1017,6 +1043,160 @@ function pdf(){
  syncEV();
  montarRelatorio(R,EV.map(e=>({tipo_evidencia:e.s,url:E[e.s]?.url||""})))}
 /* ===== AUTENTICAÇÃO ===== */
+/* ===== CONTROLE DE ESPESSURA: leitura inteligente da etiqueta (classe L/M/H, espessura nominal, lote/Coil No.) =====
+   Usa as fotos "Etiqueta 1/2" que já são tiradas no recebimento. Data, NF e fornecedor vêm do próprio recebimento.
+   Os dados ficam numa tabela NOVA (espessura_bobinas); nada do que já existe é alterado. */
+const TX="espessura_bobinas",ESP={},ESPST={};let ESPOK=null,ESPT=0,ESPRUN=null;
+const espFalta=e=>!!e&&(["42P01","PGRST205","PGRST200","PGRST204"].includes(String(e.code))||/espessura_bobinas/.test(e.message||""));
+const mm=(v,u=1)=>v==null||v===""?"—":(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:3})+(u?" mm":"");
+const espK=(id,b)=>id+"|"+b,espNB=r=>r&&r.tem_bobina2===true?[1,2]:[1];
+const ETQ=/^etiqueta-([12])(-b2)?$/,espTipos=b=>b==2?["etiqueta-1-b2","etiqueta-2-b2"]:["etiqueta-1","etiqueta-2"];
+const espTem=x=>!!x&&(x.espessura_mm!=null||!!x.classe||!!x.lote);
+/* todas as leituras (1 linha por bobina; tabela pequena) */
+async function espCarregar(forca){
+ if(!sb)return false;if(!forca&&ESPOK&&Date.now()-ESPT<60000)return true;
+ try{const L=await buscarTudo(()=>sb.from(TX).select("*").order("criado_em"));ESPOK=true;ESPT=Date.now();
+  Object.keys(ESP).forEach(k=>delete ESP[k]);L.forEach(x=>ESP[espK(x.recebimento_id,x.bobina)]=x);return true}
+ catch(e){if(espFalta(e)){ESPOK=false;return false}console.warn("Espessura:",e);return !!ESPOK}}
+async function espRec(id){if(!sb)return;try{const {data,error}=await sb.from(TX).select("*").eq("recebimento_id",id);
+ if(error){if(espFalta(error))ESPOK=false;return}ESPOK=true;[1,2].forEach(b=>{const k=espK(id,b);if(!(ESPST[k]&&/lendo|salvando/.test(ESPST[k].s)))delete ESP[k]});(data||[]).forEach(x=>ESP[espK(x.recebimento_id,x.bobina)]=x)}catch(e){}}
+/* interpreta o texto lido da etiqueta */
+function lerTexto(t){
+ const U=String(t||"").toUpperCase().replace(/[‘’`´]/g,"'"),L=U.split(/\n+/).map(x=>x.trim()).filter(Boolean),num=x=>parseFloat(String(x).replace(",",".")),ok=v=>v>=0.05&&v<=20;
+ let esp=null,classe=null,lote=null;
+ const P=[/(?:THICK\w*|THK|GAUGE|厚度|ESPESSURA|ESP\.)\s*(?:\(\s*MM\s*\)|MM)?\s*[:：=]?\s*(\d{1,2}[.,]\d{1,3})/,
+  /(?:SIZE|SPEC\w*|DIMENS\w*|规格|尺寸)[^\n\d]{0,12}(\d{1,2}[.,]\d{1,3})\s*(?:MM)?\s*[*X×]/,
+  /(?<![\d.,])(\d{1,2}[.,]\d{1,3})\s*(?:MM)?\s*[*X×]\s*\d{3,4}/,
+  /(?<![\d.,])(\d{1,2}[.,]\d{1,3})\s*MM(?![A-Z])/];
+ for(const p of P){const m=U.match(p);if(m&&ok(num(m[1]))){esp=num(m[1]);break}}
+ const m2=U.match(/(?:COIL\s*(?:N[O0]|NUMBER|ID|#)|C[O0]IL\s*N[O0]|卷号|BATCH\s*N[O0]|(?<![A-Z])LOT\s*N[O0]|(?<![A-Z])LOT(?![A-Z]))\s*[.,]?\s*[:：.#]?\s*([A-Z0-9][A-Z0-9\-\/]{3,})/);
+ if(m2)lote=m2[1].replace(/[^A-Z0-9\-\/]/g,"");
+ const m3=U.match(/(?:GRADE|CLASS\w*|LEVEL|CATEG\w*|等级|CLASSE)\s*[:：]?\s*([LMH])(?![A-Z0-9])/);
+ if(m3)classe=m3[1];else{const s=L.filter(x=>/^[^A-Z0-9]*[LMH][^A-Z0-9]*$/.test(x));if(s.length==1)classe=s[0].replace(/[^LMH]/g,"")}
+ return {classe,esp,lote}}
+/* leitor de etiquetas (OCR no próprio aparelho; baixado só na 1ª vez e guardado no cache) */
+const OCRU="https://cdn.jsdelivr.net/npm/";let OCRW=null,OCRQ=Promise.resolve();
+function ocrWorker(){if(OCRW)return OCRW;OCRW=(async()=>{
+ if(!window.Tesseract)await new Promise((ok,er)=>{const s=document.createElement("script");s.src=OCRU+"tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>er(new Error("não consegui baixar o leitor de etiquetas (sem internet?)"));document.head.appendChild(s)});
+ return Tesseract.createWorker("eng",1,{workerPath:OCRU+"tesseract.js@5.1.1/dist/worker.min.js",corePath:OCRU+"tesseract.js-core@5.1.1",langPath:OCRU+"@tesseract.js-data/eng@1.0.0/4.0.0_best_int"})})();
+ OCRW.catch(()=>{OCRW=null});return OCRW}
+async function imgCanvas(blob,rot){const bm=await createImageBitmap(blob),k=Math.min(1,2000/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement("canvas");
+ c.width=rot%180?h:w;c.height=rot%180?w:h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.filter="grayscale(1) contrast(1.5)";x.drawImage(bm,-w/2,-h/2,w,h);if(bm.close)bm.close();return c}
+/* lê uma foto: em pé e, se não achar a espessura, girada (etiqueta fotografada de lado) */
+function ocrFoto(blob,st){const job=OCRQ.then(async()=>{st&&st(OCRW?"Lendo a etiqueta...":"Preparando o leitor de etiquetas (só na 1ª vez)...");const w=await ocrWorker();let best=null;
+ for(const rot of [0,90,270]){st&&st(rot?"Etiqueta de lado? Girando a foto e lendo de novo...":"Lendo a etiqueta...");const {data}=await w.recognize(await imgCanvas(blob,rot)),p=lerTexto(data.text);
+  p.texto=data.text;p.conf=Math.round(data.confidence||0);p.n=(p.esp!=null)+(p.classe!=null)+(p.lote!=null);if(!best||p.n>best.n)best=p;if(p.esp!=null&&p.n>=2)break}
+ return best});OCRQ=job.catch(()=>{});return job}
+const ESPQ={};
+function espSalvar(id,b,campos){const k=espK(id,b);return ESPQ[k]=(ESPQ[k]||Promise.resolve()).catch(()=>{}).then(()=>espSalvar0(id,b,campos))}
+async function espSalvar0(id,b,campos){const k=espK(id,b),old=ESP[k]||{};
+ const row={recebimento_id:id,bobina:b,classe:old.classe??null,espessura_mm:old.espessura_mm??null,lote:old.lote??null,origem:old.origem||"ocr",confianca:old.confianca??null,texto_ocr:old.texto_ocr??null,evidencia_tipo:old.evidencia_tipo??null,...campos,atualizado_por:nomeU(),atualizado_em:new Date().toISOString()};
+ const {data,error}=await sb.from(TX).upsert(row,{onConflict:"recebimento_id,bobina"}).select().single();
+ if(error){if(espFalta(error))ESPOK=false;throw error}ESPOK=true;ESP[k]=data;return data}
+/* lê uma foto da etiqueta e preenche a bobina (não sobrescreve o que uma pessoa já conferiu) */
+async function espAuto(id,b,tipo,blob,redraw,force){const k=espK(id,b);
+ if(!force&&ESP[k]&&ESP[k].origem=="manual")return;
+ if(ESPOK===false){ESPST[k]={s:"er",m:"Controle de espessura ainda não ativado no banco (rodar supabase/espessura.sql)."};return redraw()}
+ ESPST[k]={s:"lendo",m:"Lendo a etiqueta..."};redraw();
+ try{const p=await ocrFoto(blob,m=>{ESPST[k]={s:"lendo",m};redraw()});
+  if(!force&&ESP[k]&&ESP[k].origem=="manual"){delete ESPST[k];return redraw()}
+  const cur=force?{}:ESP[k]||{},same=!cur.evidencia_tipo||cur.evidencia_tipo==tipo,pk=(n,o)=>same?(n??o??null):(o??n??null);
+  if(!p.n){ESPST[k]={s:"nada",m:espTem(cur)?"Nesta foto não deu para ler; mantive os valores já lidos.":"Não consegui ler a etiqueta nesta foto. Preencha abaixo ou tire a foto da etiqueta mais de perto, reta e sem reflexo."};return redraw()}
+  ESPST[k]={s:"salvando",m:"Salvando..."};redraw();
+  await espSalvar(id,b,{classe:pk(p.classe,cur.classe),espessura_mm:pk(p.esp,cur.espessura_mm),lote:pk(p.lote,cur.lote),origem:"ocr",confianca:p.conf,
+   texto_ocr:((same||!cur.texto_ocr?"":cur.texto_ocr+"\n---\n")+p.texto).slice(0,4000),evidencia_tipo:same?tipo:cur.evidencia_tipo});
+  const x=ESP[k];ESPST[k]={s:"ok",m:"Lido automaticamente"+(x.espessura_mm==null||!x.classe||!x.lote?" (faltou "+[x.classe?"":"classe",x.espessura_mm!=null?"":"espessura",x.lote?"":"lote"].filter(Boolean).join(", ")+": complete abaixo)":"")+". Confira com a etiqueta."}
+ }catch(x){ESPST[k]={s:"er",m:ESPOK===false?"Controle de espessura ainda não ativado no banco (rodar supabase/espessura.sql).":"Não consegui ler/salvar: "+(x.message||x)}}
+ redraw()}
+async function espLer(id,b,fotos,redraw,force){for(let i=0;i<fotos.length;i++){await espAuto(id,b,fotos[i].tipo,fotos[i].blob,redraw,force&&i==0);const x=ESP[espK(id,b)];if(x&&x.espessura_mm!=null&&x.classe&&x.lote)break}}
+/* fotos da etiqueta de uma bobina: a do aparelho (se ainda estiver aqui) ou a da nuvem */
+async function espFotos(id,b){const tp=espTipos(b),out=[];let ev=null;
+ for(const t of tp){let blob=null;const pv=PREV[id+"|"+t];if(pv){try{blob=await (await fetch(pv)).blob()}catch(e){}}
+  if(!blob){if(!ev){const {data}=await sb.from(TE).select("tipo_evidencia,storage_path").eq("recebimento_id",id).in("tipo_evidencia",tp);ev=data||[]}
+   const e=ev.find(x=>x.tipo_evidencia==t);if(e){const {data:d}=await sb.storage.from(B).download(e.storage_path);if(d)blob=d}}
+  if(blob)out.push({tipo:t,blob})}
+ return out}
+async function espLerNuvem(id,b,redraw){const k=espK(id,b);ESPST[k]={s:"lendo",m:"Buscando a foto da etiqueta..."};redraw();
+ try{const f=await espFotos(id,b);if(!f.length){ESPST[k]={s:"nada",m:"Ainda não há foto da etiqueta desta bobina."};return redraw()}await espLer(id,b,f,redraw,1)}
+ catch(x){ESPST[k]={s:"er",m:"Não consegui ler: "+(x.message||x)};redraw()}}
+/* cartão de uma bobina (tela do recebimento e detalhe) */
+function espCard(id,b){const k=espK(id,b),x=ESP[k]||{},st=ESPST[k]||{},conf=x.origem=="manual",ld=/lendo|salvando/.test(st.s||"");
+ const tag=ld?`<span class="etag ld"><i class="spin"></i>${esc(st.m)}</span>`:espTem(x)?(conf?'<span class="etag ok">✓ Conferido</span>':`<span class="etag ocr">Lido da etiqueta${x.confianca!=null?" · "+Math.round(x.confianca)+"%":""}</span>`):'<span class="etag">Sem leitura</span>';
+ return `<div class="espc" data-ek="${esc(k)}"><div class="eh"><b>📏 Espessura · bobina ${b}</b>${tag}</div>
+ <div class="espg"><div class="f">Classe<div class="seg ecl">${["L","M","H"].map(c=>`<button type="button" data-ec="${c}" class="${x.classe==c?"on":""}">${c}</button>`).join("")}</div></div>
+ <label class="f">Espessura (mm)<input data-ee="espessura_mm" inputmode="decimal" placeholder="ex.: 0,30" value="${x.espessura_mm!=null?mm(x.espessura_mm,0):""}"></label>
+ <label class="f">Lote (Coil No.)<input data-ee="lote" placeholder="nº do lote" autocapitalize="characters" value="${esc(x.lote||"")}"></label></div>
+ ${!ld&&st.m?`<div class="st ${st.s=="er"||st.s=="nada"?"er":""}">${esc(st.m)}</div>`:""}
+ <div class="eb">${espTem(x)&&!conf&&!ld?'<button type="button" class="btn ok sm" data-eok>✓ Conferi, está correto</button>':""}<button type="button" class="btn ghost sm" data-eler ${ld?"disabled":""}>🔍 ${espTem(x)?"Ler a etiqueta de novo":"Ler etiqueta da foto"}</button></div></div>`}
+function espDraw(el,id,bobs,redraw){if(!el)return;if(el.contains(document.activeElement)&&document.activeElement.tagName=="INPUT")return;
+ const h=ESPOK===false?'<div class="espc off">📏 <b>Controle de espessura</b> ainda não ativado no banco. O administrador precisa rodar <b>supabase/espessura.sql</b> no Supabase.</div>':bobs.map(b=>espCard(id,b)).join("");
+ if(el._h===h)return;el._h=h;el.innerHTML=h;
+ el.querySelectorAll("[data-ek]").forEach(c=>{const [rid,bs]=c.dataset.ek.split("|"),b=+bs,k=c.dataset.ek;
+  const salva=async(campos,msg)=>{try{await espSalvar(rid,b,campos);ESPST[k]={s:"ok",m:msg||"✓ Salvo e marcado como conferido."}}catch(x){ESPST[k]={s:"er",m:"Não salvou: "+(x.message||x)}}el._h=null;redraw()};
+  c.querySelectorAll("[data-ec]").forEach(bt=>bt.onclick=()=>salva({classe:(ESP[k]||{}).classe==bt.dataset.ec?null:bt.dataset.ec,origem:"manual"}));
+  c.querySelectorAll("[data-ee]").forEach(i=>i.onchange=()=>{let v=i.value.trim();
+   if(i.dataset.ee=="espessura_mm"){if(v==""){v=null}else{v=parseFloat(v.replace(",","."));if(!(v>0&&v<50)){ESPST[k]={s:"er",m:"Espessura inválida. Use o formato 0,30"};el._h=null;return redraw()}}}else v=v.toUpperCase()||null;
+   salva({[i.dataset.ee]:v,origem:"manual"})});
+  const ok=c.querySelector("[data-eok]");if(ok)ok.onclick=()=>salva({origem:"manual"},"✓ Conferido.");
+  c.querySelector("[data-eler]").onclick=()=>espLerNuvem(rid,b,()=>{el._h=null;redraw()})})}
+/* tela do recebimento */
+function espTela(){if(!R)return;espDraw($("#esp1"),R.id,[1],espTela);if(R.tem_bobina2===true)espDraw($("#esp2"),R.id,[2],espTela);else{$("#esp2").innerHTML="";$("#esp2")._h=""}if(typeof sum=="function"&&!$("#rec").hidden)sum()}
+const espResumo=(r,b)=>{const x=ESP[espK(r.id,b)];return espTem(x)?[x.classe?"classe "+x.classe:"",x.espessura_mm!=null?mm(x.espessura_mm):"",x.lote?"lote "+x.lote:""].filter(Boolean).join(" · "):""};
+const espTxt=r=>ESPOK?espNB(r).filter(b=>espTem(ESP[espK(r.id,b)])).map(b=>"📏 Bobina "+b+": "+espResumo(r,b)):[];
+/* ---- KPI no Painel ---- */
+const ECOR={L:"#B7A6DE",M:"#7A5BC4",H:"#43237F"};
+const espBobs=L=>L.flatMap(r=>espNB(r).map(b=>({r,b,x:ESP[espK(r.id,b)]||null})));
+function espStats(B){const lid=B.filter(p=>espTem(p.x)),e=lid.map(p=>p.x.espessura_mm).filter(v=>v!=null).map(Number),cl={L:0,M:0,H:0};lid.forEach(p=>{if(cl[p.x.classe]!=null)cl[p.x.classe]++});
+ return {n:B.length,lid:lid.length,conf:lid.filter(p=>p.x.origem=="manual").length,e,med:e.length?e.reduce((s,v)=>s+v,0)/e.length:null,min:e.length?Math.min(...e):null,max:e.length?Math.max(...e):null,cl,ncl:cl.L+cl.M+cl.H}}
+const espBarra=cl=>{const t=cl.L+cl.M+cl.H;return t?`<div class="ebar">${["L","M","H"].map(c=>cl[c]?`<i style="flex:${cl[c]};background:${ECOR[c]}" title="${c}: ${cl[c]}">${cl[c]/t>=.12?c+" "+Math.round(cl[c]/t*100)+"%":""}</i>`:"").join("")}</div>`:'<div class="ebar vz"><i>sem classe lida</i></div>'};
+async function espDash(){const el=$("#g_es");if(!el)return;if(ESPOK==null)el.innerHTML='<div class="vazio">Carregando...</div>';
+ await espCarregar();if(ESPOK===false){el.innerHTML='<div class="vazio">⚠️ Ainda não ativado no banco: o administrador precisa rodar <b>supabase/espessura.sql</b> no Supabase (SQL Editor → colar → Run).</div>';return}
+ const B=espBobs(DD.filter(r=>r.status=="CONCLUIDO")),K=espStats(B),pend=B.filter(p=>!espTem(p.x)).length;
+ if(!B.length){el.innerHTML='<div class="vazio">Nenhum recebimento concluído no período.</div>';return}
+ const fs=["Xiamen","Nanshan"].map(f=>({f,S:espStats(B.filter(p=>p.r.fornecedor==f))})).filter(x=>x.S.n);
+ const dist={};B.forEach(p=>{if(espTem(p.x)&&p.x.espessura_mm!=null){const v=mm(p.x.espessura_mm);(dist[v]=dist[v]||{n:0,cl:{L:0,M:0,H:0}}).n++;if(p.x.classe)dist[v].cl[p.x.classe]++}});
+ const dv=Object.entries(dist).sort((a,b)=>b[1].n-a[1].n),dmx=Math.max(1,...dv.map(x=>x[1].n));
+ /* mesma nota fiscal com espessuras/classes diferentes = vale conferir */
+ const nf={};B.forEach(p=>{if(!espTem(p.x)||!p.r.nota_fiscal)return;const g=nf[p.r.nota_fiscal]=nf[p.r.nota_fiscal]||new Set();g.add((p.x.classe||"?")+"|"+(p.x.espessura_mm??"?"))});
+ const div=Object.entries(nf).filter(([,s])=>s.size>1).map(([k])=>k),top=K.ncl?Object.entries(K.cl).sort((a,b)=>b[1]-a[1])[0]:null;
+ el.innerHTML=`<div class="kpis ek"><div><span>Bobinas com leitura</span><b>${K.lid}/${K.n}</b><small>${pct(K.lid,K.n,0)} de cobertura</small></div><div><span>Espessura média</span><b>${K.med==null?"—":mm(K.med)}</b><small>${K.min==null?"sem leitura":"faixa "+mm(K.min,0)+" a "+mm(K.max)}</small></div><div><span>Classe predominante</span><b>${top?top[0]:"—"}</b><small>L ${K.cl.L} · M ${K.cl.M} · H ${K.cl.H}</small></div><div><span>Conferidas</span><b>${K.conf}</b><small>${K.lid-K.conf} aguardando conferência</small></div></div>
+  <div class="egrid"><div><h4>Classificação L · M · H</h4><div class="eleg">${["L","M","H"].map(c=>`<span><i style="background:${ECOR[c]}"></i>${c}</span>`).join("")}</div>
+   <div class="erow"><span>Todos</span>${espBarra(K.cl)}<b>${K.ncl}</b></div>${fs.map(({f,S})=>`<div class="erow"><span>${fdot(f)}${f}</span>${espBarra(S.cl)}<b>${S.ncl}</b></div>`).join("")}</div>
+   <div><h4>Espessura nominal <small>bobinas por espessura</small></h4>${dv.length?`<div class="hb">${dv.slice(0,8).map(([k,v])=>`<button type="button" tabindex="-1"><span>${k}</span><b>${v.n} bob.<small class="ecls"> ${["L","M","H"].filter(c=>v.cl[c]).map(c=>c+" "+v.cl[c]).join(" · ")}</small></b><i><u style="width:${v.n/dmx*100}%;background:${ECOR.M}"></u></i></button>`).join("")}</div>`:'<div class="vazio">Nenhuma espessura lida ainda.</div>'}</div></div>
+  ${fs.length?`<div class="tw"><table class="et"><thead><tr><th>Fornecedor</th><th class="n">Lidas</th><th class="n">L</th><th class="n">M</th><th class="n">H</th><th class="n">Média</th><th class="n">Mín.</th><th class="n">Máx.</th></tr></thead><tbody>${fs.map(({f,S})=>`<tr><td>${fdot(f)}${f}</td><td class="n">${S.lid}/${S.n}</td><td class="n">${S.cl.L}</td><td class="n">${S.cl.M}</td><td class="n">${S.cl.H}</td><td class="n">${S.med==null?"—":mm(S.med,0)}</td><td class="n">${S.min==null?"—":mm(S.min,0)}</td><td class="n">${S.max==null?"—":mm(S.max,0)}</td></tr>`).join("")}</tbody></table></div>`:""}
+  ${div.length?`<div class="msg"><span class="warn">⚠️ Mesma nota fiscal com espessura/classe diferente: NF ${esc(div.slice(0,6).join(", "))}${div.length>6?"…":""}. Vale conferir.</span></div>`:""}
+  <div class="bx esbx">${pend?`<button class="btn ghost sm espbt" onclick="espLerPendentes()">${ESPRUN?"⏹ Parar leitura":"🔍 Ler etiquetas pendentes ("+pend+")"}</button>`:""}<button class="btn ghost sm" onclick="abrirEspessura()">📋 Leituras por bobina</button><button class="btn ghost sm" onclick="espCsv()">⬇ Planilha de espessura</button></div>`}
+/* lê em lote as etiquetas das bobinas concluídas sem leitura (fotos antigas) */
+async function espLerPendentes(){if(ESPRUN){ESPRUN.stop=1;return}await espCarregar(1);if(ESPOK===false)return espDash();
+ const P=espBobs(DD.filter(r=>r.status=="CONCLUIDO")).filter(p=>!espTem(p.x)&&!(p.x&&p.x.origem=="manual"));if(!P.length)return toast("Todas as bobinas do período já têm leitura.");
+ if(P.length>30&&!confirm(`Ler ${P.length} etiquetas agora? Leva cerca de ${Math.ceil(P.length*8/60)} min (melhor no computador). Pode parar a qualquer momento.`))return;
+ ESPRUN={stop:0};let i=0,ok=0;const upd=t=>$$(".espbt").forEach(b=>b.textContent=t||`⏹ Parar (${i}/${P.length} · ${ok} lidas)`);upd();
+ try{for(const p of P){if(ESPRUN.stop)break;i++;upd();try{const f=await espFotos(p.r.id,p.b);if(f.length){await espLer(p.r.id,p.b,f,()=>{});if(espTem(ESP[espK(p.r.id,p.b)]))ok++}}catch(e){console.warn("Etiqueta",p.r.codigo_recebimento,e)}upd()}}
+ finally{const st=ESPRUN&&ESPRUN.stop;ESPRUN=null;toast(`📏 ${ok} de ${i} etiqueta(s) lida(s)${st?" (parado)":""}. Confira os valores em "Leituras por bobina".`);espDash();if(!$("#vw").hidden&&$("#esl"))espLista()}}
+/* tela "Leituras por bobina" */
+let ESPF="";
+function abrirEspessura(){const [a,b]=periodo();
+ $("#vwt").textContent="Controle de espessura";$("#vws").textContent="Leituras por bobina · "+dBR(a)+" a "+dBR(new Date(b-1))+(DFO?" · "+DFO:"");
+ $("#vwc").innerHTML=`<div class="card"><label class="f"><input id="esq" type="search" placeholder="Buscar por NF, lote, código, classe ou espessura"></label>
+  <div class="chips" id="esf" style="margin:10px 0 0"><button data-v="" class="on">Todas</button><button data-v="sem">Sem leitura</button><button data-v="ocr">A conferir</button><button data-v="manual">Conferidas</button><button data-v="L">Classe L</button><button data-v="M">Classe M</button><button data-v="H">Classe H</button></div></div>
+  <div class="card"><div id="esl"></div></div>
+  <div class="card acts"><button class="btn" onclick="espCsv()">⬇ PLANILHA DE ESPESSURA (EXCEL)</button><div class="acts2"><button class="btn ghost sm espbt" onclick="espLerPendentes()">🔍 Ler etiquetas pendentes</button><button class="btn ghost sm" id="esfe">Fechar</button></div></div>`;
+ $("#vw").hidden=false;document.body.style.overflow="hidden";ESPF="";$("#esq").oninput=espLista;$("#esfe").onclick=fecharVer;
+ $$("#esf [data-v]").forEach(x=>x.onclick=()=>{ESPF=x.dataset.v;$$("#esf [data-v]").forEach(y=>y.classList.toggle("on",y==x));espLista()});
+ espCarregar(1).then(espLista)}
+function espLista(){const el=$("#esl");if(!el)return;if(ESPOK===false){el.innerHTML='<div class="vazio">⚠️ Rode supabase/espessura.sql no Supabase para ativar.</div>';return}
+ const q=($("#esq")?$("#esq").value:"").trim().toLowerCase();
+ let B=espBobs(DD.filter(r=>r.status=="CONCLUIDO")).filter(p=>!ESPF||(ESPF=="sem"?!espTem(p.x):ESPF=="ocr"?espTem(p.x)&&p.x.origem!="manual":ESPF=="manual"?espTem(p.x)&&p.x.origem=="manual":p.x&&p.x.classe==ESPF));
+ if(q)B=B.filter(p=>[p.r.codigo_recebimento,p.r.nota_fiscal,p.r.fornecedor,p.x&&p.x.lote,p.x&&p.x.classe,p.x&&mm(p.x.espessura_mm),dt(p.r.data_hora)].join(" ").toLowerCase().includes(q));
+ el.innerHTML=B.length?`<div class="tw"><table class="et esl"><thead><tr><th>Recebimento</th><th>NF</th><th>Fornecedor</th><th class="n">Bob.</th><th>Classe</th><th class="n">Espessura</th><th>Lote (Coil No.)</th><th>Situação</th></tr></thead><tbody>${B.map(p=>{const x=p.x||{};return `<tr data-id="${esc(p.r.id)}"><td><b>${esc(p.r.codigo_recebimento)}</b><small>${dt(p.r.data_hora)}</small></td><td>${esc(p.r.nota_fiscal||"—")}</td><td>${FORN[p.r.fornecedor]?fdot(p.r.fornecedor)+p.r.fornecedor:"—"}</td><td class="n">${p.b}</td><td>${x.classe?`<span class="ecb" style="background:${ECOR[x.classe]}">${x.classe}</span>`:"—"}</td><td class="n">${x.espessura_mm!=null?mm(x.espessura_mm):"—"}</td><td>${esc(x.lote||"—")}</td><td>${!espTem(x)?'<span class="etag">Sem leitura</span>':x.origem=="manual"?'<span class="etag ok">Conferido</span>':'<span class="etag ocr">A conferir</span>'}</td></tr>`}).join("")}</tbody></table></div><p class="hint">Toque numa linha para abrir o recebimento, ver a foto da etiqueta e corrigir.</p>`:'<div class="vazio">Nenhuma bobina neste filtro.</div>';
+ el.querySelectorAll("tr[data-id]").forEach(t=>t.onclick=()=>ver(t.dataset.id))}
+function espCsv(){if(ESPOK===false)return toast("Controle de espessura ainda não ativado no banco.",1);const [a,b]=periodo(),B=espBobs(DD.filter(r=>r.status=="CONCLUIDO"));if(!B.length)return toast("Nenhuma bobina no período.",1);
+ const L=[["Data do recebimento","Recebimento","Nota fiscal","Fornecedor","Embalagem","Bobina","Classe (L/M/H)","Espessura nominal (mm)","Lote (Coil No.)","Situação","Confiança da leitura (%)","Atualizado por","Atualizado em"],
+  ...B.map(({r,b,x})=>{x=x||{};return [dt(r.data_hora),r.codigo_recebimento,r.nota_fiscal,FORN[r.fornecedor]?r.fornecedor:"",FORN[r.fornecedor]?FORN[r.fornecedor].emb:"",b,x.classe,x.espessura_mm!=null?String(+x.espessura_mm).replace(".",","):"",x.lote,!espTem(x)?"Sem leitura":x.origem=="manual"?"Conferido":"Lido automaticamente",x.confianca!=null?Math.round(x.confianca):"",x.atualizado_por,x.atualizado_em?dt(x.atualizado_em):""]})];
+ const csv=L.map(l=>l.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),el=document.createElement("a");
+ el.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));el.download=`espessura_${DFO?DFO.toLowerCase()+"_":""}${dia(a)}_a_${dia(new Date(b-1))}.csv`;
+ document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),5000);toast("⬇ Planilha de espessura gerada")}
+
 function showAuth(m){$("#me").textContent="";$$("main>section").forEach(s=>s.hidden=s.id!="auth");$("nav").hidden=true;$("#fl").hidden=m=="set";$("#fs").hidden=m!="set";$("#at").textContent=m=="set"?"Defina sua senha":"Entrar";$("#am").textContent="";document.documentElement.classList.add("tlogin");document.body.classList.add("tlogin")}
 const amsg=(t,er)=>{const m=$("#am");m.textContent=t;m.className="msg "+(er?"warn":"good")};
 function nomeU(){if(!U)return"";const m=(U.email||"").toLowerCase();return USUARIOS.find(n=>toMail(n)==m)||(U.user_metadata&&U.user_metadata.nome)||m.split("@")[0]}
