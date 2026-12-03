@@ -226,7 +226,7 @@ body.inrec main{padding-bottom:calc(var(--nav) + 100px + env(safe-area-inset-bot
 .etag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ln2);color:var(--m);white-space:nowrap}
 .etag.ok{background:var(--okb);color:var(--ok)}.etag.ocr,.etag.ld{background:#EFE9FA;color:#5B3FA0}
 .spin{width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
-.espg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.espg{grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);align-items:end}}
+.espg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.espg{grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);align-items:start}.espg.v2{grid-template-columns:150px repeat(2,minmax(0,1fr)) minmax(0,1.3fr)}}
 .espg .f{margin:0}.ecl button{font-weight:800;font-size:15px}.espc .st{margin-top:8px}.espc .eb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.espc .eb .btn{width:auto}
 .ek{margin-bottom:14px}.egrid{display:grid;gap:18px}@media(min-width:900px){.egrid{grid-template-columns:1fr 1fr}}
 .egrid h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--m)}.egrid h4 small{text-transform:none;letter-spacing:0;font-weight:400}
@@ -478,7 +478,7 @@ async function ver(id,foco){
   if(error||!up||!up.length){st.textContent="Não salvou: "+(error?error.message:"o banco bloqueou a alteração");st.className="st er";return}
   r.fornecedor=f;$$("#vwfo [data-fo]").forEach(x=>x.classList.toggle("on",x.dataset.fo==f));st.textContent="✓ Salvo";st.className="st ok";
   [H,DD].forEach(L=>(L||[]).forEach(x=>{if(String(x.id)==String(id))x.fornecedor=f}))});
- const vr=()=>espDraw($("#vwes"),id,espNB(r),vr);espRec(id).then(vr);
+ const vr=()=>espDraw($("#vwes"),id,espNB(r),vr,r.fornecedor);espRec(id).then(vr);
  $("#vwe").onclick=()=>{fecharVer();editar(id)};$("#vwf").onclick=fecharVer;$("#vwd").onclick=()=>{fecharVer();excluir(id,r.codigo_recebimento)};
  $("#vwnfSalvar").onclick=async()=>{
   const v=$("#vwnf").value.trim(),btn=$("#vwnfSalvar"),st=$("#vwnfSt"),t0=btn.textContent;
@@ -752,7 +752,7 @@ async function gerarRelForn(){const L=RF.L;if(!L.length)return;const btn=$("#rfp
    <h3>Resumo por nota fiscal</h3><table class="rt"><thead><tr><th>Nota fiscal</th><th class="n">Recebimentos</th><th class="n">Bobinas</th><th class="n">Avariadas</th></tr></thead><tbody>${g.map(x=>`<tr><td><b>${esc(x.nf)}</b></td><td class="n">${x.recs.length}</td><td class="n">${x.bob}</td><td class="n">${x.av}</td></tr>`).join("")}</tbody>
    <tfoot><tr><td>TOTAL</td><td class="n">${L.length}</td><td class="n">${bob}</td><td class="n">${bav}</td></tr></tfoot></table>
    ${ESPOK?(()=>{const EB=espBobs(L),K=espStats(EB);return `<h3>Controle de espessura</h3><p>Bobinas com leitura: <b>${K.lid}/${K.n}</b> · Classe L: <b>${K.cl.L}</b> · M: <b>${K.cl.M}</b> · H: <b>${K.cl.H}</b> · Espessura média: <b>${K.med==null?"—":mm(K.med)}</b>${K.min!=null?" (faixa "+mm(K.min,0)+" a "+mm(K.max)+")":""}</p>
-    <table class="rt"><thead><tr><th>Recebimento</th><th>Data</th><th>NF</th><th class="n">Bob.</th><th>Classe</th><th class="n">Espessura</th><th>Lote (Coil No.)</th></tr></thead><tbody>${EB.map(p=>{const x=p.x||{};return `<tr><td>${esc(p.r.codigo_recebimento)}</td><td>${dBR(new Date(p.r.data_hora))}</td><td>${esc(p.r.nota_fiscal||"—")}</td><td class="n">${p.b}</td><td>${esc(x.classe||"—")}</td><td class="n">${x.espessura_mm!=null?mm(x.espessura_mm):"—"}</td><td>${esc(x.lote||"—")}</td></tr>`}).join("")}</tbody></table>`})():""}
+    <table class="rt"><thead><tr><th>Recebimento</th><th>Data</th><th>NF</th><th class="n">Bob.</th><th>Classe</th><th class="n">Nominal</th><th class="n">Real</th><th>Lote</th></tr></thead><tbody>${EB.map(p=>{const x=p.x||{};return `<tr><td>${esc(p.r.codigo_recebimento)}</td><td>${dBR(new Date(p.r.data_hora))}</td><td>${esc(p.r.nota_fiscal||"—")}</td><td class="n">${p.b}</td><td>${esc((x.classe||"—")+(x.classe_fonte=="calculada"?"*":""))}</td><td class="n">${x.espessura_mm!=null?mm(x.espessura_mm):"—"}</td><td class="n">${x.espessura_real_mm!=null?mm(x.espessura_real_mm):"—"}</td><td>${esc(x.lote||"—")}</td></tr>`}).join("")}</tbody></table>`})():""}
    <h3>Recebimentos</h3><table class="rt"><thead><tr><th>Recebimento</th><th>Data/hora</th><th>NF</th><th class="n">Bob.</th><th>Avaria</th><th>Transportadora</th><th>Clima</th><th>Responsável</th></tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r.codigo_recebimento)}</td><td>${dt(r.data_hora)}</td><td>${esc(r.nota_fiscal||"—")}</td><td class="n">${+r.quantidade_bobinas||0}</td><td>${avB(r)?esc(avQuais(r)):"Não"}</td><td>${esc(r.transportadora||"—")}</td><td>${esc(clima(r))}</td><td>${esc(r.usuario||"—")}</td></tr>`).join("")}</tbody></table>
    ${L.map(r=>{const fr=fx(r),d=[["Data/hora",dt(r.data_hora)],["Nota fiscal",r.nota_fiscal||"—"],["Fornecedor",fornTxt(r)],["Origem",r.origem||"—"],["Transportadora",r.transportadora||"—"],["Bobinas",+r.quantidade_bobinas||0],["Avaria bobina 1",r.avaria==null?"—":sim(r.avaria)?"SIM":"NÃO"],...(r.tem_bobina2?[["Avaria bobina 2",sim(r.avaria_b2)?"SIM":"NÃO"]]:[]),...eL(r),["Clima",clima(r)],["Período",diaNoite(r.data_hora)],["Responsável",r.usuario||"—"],["Finalizado em",r.finalized_at?dt(r.finalized_at):"Em andamento"]],h=Math.ceil(d.length/2),tb=x=>`<table>${x.map(([k,v])=>`<tr><td><b>${k}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`;
     return `<section class="rf-rec"><h2>${esc(r.codigo_recebimento)}${avB(r)?" — ⚠️ "+esc(avQuais(r))+" com avaria":""}</h2><div class="rf-d">${tb(d.slice(0,h))}${tb(d.slice(h))}</div>${r.observacoes?`<p><b>Observações:</b> ${esc(r.observacoes)}</p>`:""}
@@ -904,7 +904,7 @@ async function pick(i,file){
  const key=R.id+"|"+e.s;if(PREV[key])URL.revokeObjectURL(PREV[key]);PREV[key]=URL.createObjectURL(blob);
  await filaPor({key,rec:R.id,cod:R.codigo_recebimento,s:e.s,f:e.f,d:e.d,blob,t:Date.now()});
  TENT[key]=0;S[e.s]="up";render();enviar(key);
- const me=e.s.match(ETQ);if(me)espLer(R.id,me[2]?2:1,[{tipo:e.s,blob}],espTela)}
+ const me=e.s.match(ETQ);if(me)espLer(R.id,me[2]?2:1,[{tipo:e.s,blob:file}],espTela,0,R.fornecedor)} /* lê a foto ORIGINAL (resolução total da câmera) */
 /* erros que NÃO adiantam repetir (o banco recusou): mostra o motivo exato */
 const ERR={},WHY={};
 const rls=x=>String(x&&x.code||"")=="42501"||/row-level|security policy/i.test(String(x&&(x.message||x.error)||""));
@@ -1047,11 +1047,12 @@ function pdf(){
    Usa as fotos "Etiqueta 1/2" que já são tiradas no recebimento. Data, NF e fornecedor vêm do próprio recebimento.
    Os dados ficam numa tabela NOVA (espessura_bobinas); nada do que já existe é alterado. */
 const TX="espessura_bobinas",ESP={},ESPST={};let ESPOK=null,ESPT=0,ESPRUN=null;
-const espFalta=e=>!!e&&(["42P01","PGRST205","PGRST200","PGRST204"].includes(String(e.code))||/espessura_bobinas/.test(e.message||""));
-const mm=(v,u=1)=>v==null||v===""?"—":(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:3})+(u?" mm":"");
+const espFalta=e=>!!e&&(["42P01","PGRST205"].includes(String(e.code))||/relation "?(public\.)?espessura_bobinas"? does not exist|table 'public\.espessura_bobinas'/.test(e.message||""));
+const ESPV2C=["espessura_real_mm","tolerancia_mm","classe_fonte"];let ESPV2=null; /* colunas da v2 do SQL */
+const mm=(v,u=1)=>v==null||v===""?"—":(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:4})+(u?" mm":"");
 const espK=(id,b)=>id+"|"+b,espNB=r=>r&&r.tem_bobina2===true?[1,2]:[1];
 const ETQ=/^etiqueta-([12])(-b2)?$/,espTipos=b=>b==2?["etiqueta-1-b2","etiqueta-2-b2"]:["etiqueta-1","etiqueta-2"];
-const espTem=x=>!!x&&(x.espessura_mm!=null||!!x.classe||!!x.lote);
+const espTem=x=>!!x&&(x.espessura_mm!=null||x.espessura_real_mm!=null||!!x.classe||!!x.lote);
 /* todas as leituras (1 linha por bobina; tabela pequena) */
 async function espCarregar(forca){
  if(!sb)return false;if(!forca&&ESPOK&&Date.now()-ESPT<60000)return true;
@@ -1060,55 +1061,116 @@ async function espCarregar(forca){
  catch(e){if(espFalta(e)){ESPOK=false;return false}console.warn("Espessura:",e);return !!ESPOK}}
 async function espRec(id){if(!sb)return;try{const {data,error}=await sb.from(TX).select("*").eq("recebimento_id",id);
  if(error){if(espFalta(error))ESPOK=false;return}ESPOK=true;[1,2].forEach(b=>{const k=espK(id,b);if(!(ESPST[k]&&/lendo|salvando/.test(ESPST[k].s)))delete ESP[k]});(data||[]).forEach(x=>ESP[espK(x.recebimento_id,x.bobina)]=x)}catch(e){}}
-/* interpreta o texto lido da etiqueta */
-function lerTexto(t){
- const U=String(t||"").toUpperCase().replace(/[‘’`´]/g,"'"),L=U.split(/\n+/).map(x=>x.trim()).filter(Boolean),num=x=>parseFloat(String(x).replace(",",".")),ok=v=>v>=0.05&&v<=20;
- let esp=null,classe=null,lote=null;
- const P=[/(?:THICK\w*|THK|GAUGE|厚度|ESPESSURA|ESP\.)\s*(?:\(\s*MM\s*\)|MM)?\s*[:：=]?\s*(\d{1,2}[.,]\d{1,3})/,
-  /(?:SIZE|SPEC\w*|DIMENS\w*|规格|尺寸)[^\n\d]{0,12}(\d{1,2}[.,]\d{1,3})\s*(?:MM)?\s*[*X×]/,
-  /(?<![\d.,])(\d{1,2}[.,]\d{1,3})\s*(?:MM)?\s*[*X×]\s*\d{3,4}/,
-  /(?<![\d.,])(\d{1,2}[.,]\d{1,3})\s*MM(?![A-Z])/];
- for(const p of P){const m=U.match(p);if(m&&ok(num(m[1]))){esp=num(m[1]);break}}
- const m2=U.match(/(?:COIL\s*(?:N[O0]|NUMBER|ID|#)|C[O0]IL\s*N[O0]|卷号|BATCH\s*N[O0]|(?<![A-Z])LOT\s*N[O0]|(?<![A-Z])LOT(?![A-Z]))\s*[.,]?\s*[:：.#]?\s*([A-Z0-9][A-Z0-9\-\/]{3,})/);
- if(m2)lote=m2[1].replace(/[^A-Z0-9\-\/]/g,"");
- const m3=U.match(/(?:GRADE|CLASS\w*|LEVEL|CATEG\w*|等级|CLASSE)\s*[:：]?\s*([LMH])(?![A-Z0-9])/);
- if(m3)classe=m3[1];else{const s=L.filter(x=>/^[^A-Z0-9]*[LMH][^A-Z0-9]*$/.test(x));if(s.length==1)classe=s[0].replace(/[^LMH]/g,"")}
- return {classe,esp,lote}}
+/* interpreta o texto lido da etiqueta. forn = fornecedor do recebimento (ajuda a escolher o formato).
+   Nanshan: "Nominal Gauge 0.253±0.003" + "Actual Gauge M" + "Coil No. E30043C0A1"
+   Xiamen (Tianjin XMXYG): "Product Dimension 0.253*1729.8*C" + "Actual Thickness 0.2535" + "Lot No. Y265H41500" (sem L/M/H: calcula) */
+const CLS_TOL=0.003; /* tolerância padrão (±mm) quando a etiqueta não informa; L/M/H = terço inferior / central / superior */
+function classePor(nom,real,tol){if(nom==null||real==null)return null;const t=(tol||CLS_TOL)/3,d=real-nom;return d<-t-1e-9?"L":d>t+1e-9?"H":"M"}
+function lerTexto(t,forn){
+ const U=String(t||"").toUpperCase().replace(/[‘’`´]/g,"'").replace(/[ \t]+/g," "),L=U.split(/\n+/).map(x=>x.trim()).filter(Boolean),
+  num=x=>parseFloat(String(x).replace(",",".")),ok=v=>v>=0.05&&v<=20;
+ let esp=null,real=null,tol=null,classe=null,fonte=null,lote=null;
+ /* espessura nominal */
+ let m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{2,4}) ?(?:[±%+*#]|\+\/?-) ?(0[.,]0\d{1,2})(?!\d)/); /* 0.253±0.003 */
+ if(m&&ok(num(m[1]))){esp=num(m[1]);tol=num(m[2])}
+ if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{3}) ?(?:[*X×#%¢]|4) ?(\d{3,4}[.,] ?\d) ?(?:[*X×#%¢] ?)?C?/);if(m&&ok(num(m[1])))esp=num(m[1])} /* 0.253*1729.8*C */
+ if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{1,3}) ?(?:MM)? ?[*X×] ?\d{3,4}/);if(m&&ok(num(m[1])))esp=num(m[1])}
+ if(esp==null){m=U.match(/(?:NOMINAL ?(?:GAUGE|THICK\w*)|(?<!ACTUAL )THICK\w*|THK|(?<!ACTUAL )GAUGE|ESPESSURA)[^\d\n]{0,25}(\d{1,2}[.,]\d{1,4})/);if(m&&ok(num(m[1])))esp=num(m[1])}
+ if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{1,3}) ?MM(?![A-Z])/);if(m&&ok(num(m[1])))esp=num(m[1])}
+ /* espessura real (medida): perto de "ACTUAL THICKNESS" ou um valor com 4 casas próximo do nominal */
+ const plaus=v=>esp==null?ok(v):Math.abs(v-esp)<=Math.max(2*(tol||CLS_TOL),esp*0.02);
+ m=U.match(/ACTUAL ?THICK\w*[^\d]{0,40}?(\d{1,2}[.,]\d{3,4})/);if(m&&plaus(num(m[1]))&&num(m[1])!==esp)real=num(m[1]);
+ if(esp==null){const c=[...U.matchAll(/(?<![\d.,])(0[.,]\d{3})(?![\d.,])(?! ?\d{3,4}[.,]\d)/g)].map(x=>num(x[1])).filter(v=>v>=0.05);if(c.length)esp=c[0]}
+ if(real==null&&esp!=null){const c=[...U.matchAll(/(?<![\d.,])(\d{1,2}[.,]\d{4})(?!\d)(?! ?[*X×#%¢4]? ?\d{3,4}[.,]\d)/g)].map(x=>num(x[1])).filter(v=>v!==esp&&plaus(v));if(c.length)real=c[0]}
+ /* classe L/M/H */
+ const solta=x=>{const r=[...x.matchAll(/(?:^|[\s|\[\](){}:_—-])([LMH])(?=$|[\s|\[\](){}:_—-])/g)].map(y=>y[1]);return r},
+  ag=U.search(/ACTUAL ?GAUGE/);
+ m=U.match(/(?:GRADE|CLASS\w*|LEVEL|CLASSE|ACTUAL ?GAUGE)\s*[:：]?\s*([LMH])(?![A-Z0-9])/);
+ if(m){classe=m[1];fonte="etiqueta"}
+ else if(forn!="Xiamen"){
+  if(ag>=0){const r=solta(U.slice(ag,ag+220));if(r.length){classe=r[0];fonte="etiqueta"}}
+  if(!classe&&forn=="Nanshan"){const r=[...new Set(L.flatMap(solta))];if(r.length==1){classe=r[0];fonte="etiqueta"}}}
+ if(!classe&&real!=null&&esp!=null){classe=classePor(esp,real,tol);fonte="calculada"}
+ /* lote / Coil No. */
+ const fixY=x=>x.replace(/^V(?=\d{3})/,"Y"),cand=[];
+ for(const x of U.matchAll(/(?<![A-Z0-9])([A-Z])(\d{3})(?:([A-Z])|11|1I|I1|IL|LL)(\d{5,6})(?![A-Z0-9])/g)){const v=fixY(x[1]+x[2]+(x[3]||"H")+x[4]);cand.push({v,p:x[4].length==5?3:1,i:x.index})} /* Y265H41500 (lote) / Y265H415002 (palete) */
+ for(const x of U.matchAll(/(?<![A-Z0-9])([A-Z]\d{4,6}[A-Z][A-Z0-9]{1,5})(?![A-Z0-9])/g))cand.push({v:x[1],p:2,i:x.index}); /* E30043C0A1 */
+ /* Xiamen: a letra do lote às vezes sai como "1" (Y265141500); o nº do palete (Y265H415002) traz a mesma letra */
+ const pal=[...U.matchAll(/(?<![A-Z0-9])[YV](\d{3})([A-Z])(\d{6})(?![A-Z0-9])/g)];
+ for(const x of U.matchAll(/(?<![A-Z0-9])[YV](\d{3})[1I|L](\d{5})(?![A-Z0-9])/g)){const q=pal.find(y=>y[1]==x[1]&&y[3].slice(0,5)==x[2]);if(q)cand.push({v:"Y"+x[1]+q[2]+x[2],p:3,i:x.index})}
+ const kw=U.search(/COIL ?N[O0]|C[O0]IL ?N|LOT ?N[O0]|BATCH ?N[O0]/);
+ if(kw>=0)cand.forEach(c=>{if(Math.abs(c.i-kw)<160)c.p+=2});
+ if(forn=="Xiamen")cand.forEach(c=>{if(/^Y\d{3}H\d{5}$/.test(c.v))c.p+=3;else if(/^[A-Z]\d{3}[A-Z]\d{6}$/.test(c.v))c.p=-9});const cand2=cand.filter(c=>c.p>0);cand.length=0;cand.push(...cand2);
+ if(cand.length){cand.sort((a,b)=>b.p-a.p||a.i-b.i);lote=cand[0].v}
+ if(!lote){m=U.match(/(?:COIL ?(?:N[O0]|NUMBER|ID|#)|(?<![A-Z])LOT ?N[O0]|BATCH ?N[O0])\.? ?[.,]? ?[:：.#]? ?([A-Z0-9][A-Z0-9\-\/]{3,})/);if(m)lote=m[1].replace(/[^A-Z0-9\-\/]/g,"")}
+ return {classe,fonte,esp,real,tol,lote}}
 /* leitor de etiquetas (OCR no próprio aparelho; baixado só na 1ª vez e guardado no cache) */
 const OCRU="https://cdn.jsdelivr.net/npm/";let OCRW=null,OCRQ=Promise.resolve();
 function ocrWorker(){if(OCRW)return OCRW;OCRW=(async()=>{
  if(!window.Tesseract)await new Promise((ok,er)=>{const s=document.createElement("script");s.src=OCRU+"tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>er(new Error("não consegui baixar o leitor de etiquetas (sem internet?)"));document.head.appendChild(s)});
  return Tesseract.createWorker("eng",1,{workerPath:OCRU+"tesseract.js@5.1.1/dist/worker.min.js",corePath:OCRU+"tesseract.js-core@5.1.1",langPath:OCRU+"@tesseract.js-data/eng@1.0.0/4.0.0_best_int"})})();
  OCRW.catch(()=>{OCRW=null});return OCRW}
-async function imgCanvas(blob,rot){const bm=await createImageBitmap(blob),k=Math.min(1,2000/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement("canvas");
- c.width=rot%180?h:w;c.height=rot%180?w:h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.filter="grayscale(1) contrast(1.5)";x.drawImage(bm,-w/2,-h/2,w,h);if(bm.close)bm.close();return c}
-/* lê uma foto: em pé e, se não achar a espessura, girada (etiqueta fotografada de lado) */
-function ocrFoto(blob,st){const job=OCRQ.then(async()=>{st&&st(OCRW?"Lendo a etiqueta...":"Preparando o leitor de etiquetas (só na 1ª vez)...");const w=await ocrWorker();let best=null;
- for(const rot of [0,90,270]){st&&st(rot?"Etiqueta de lado? Girando a foto e lendo de novo...":"Lendo a etiqueta...");const {data}=await w.recognize(await imgCanvas(blob,rot)),p=lerTexto(data.text);
-  p.texto=data.text;p.conf=Math.round(data.confidence||0);p.n=(p.esp!=null)+(p.classe!=null)+(p.lote!=null);if(!best||p.n>best.n)best=p;if(p.esp!=null&&p.n>=2)break}
- return best});OCRQ=job.catch(()=>{});return job}
+/* prepara a imagem: amplia (letra pequena da etiqueta), tons de cinza e contraste automático */
+async function imgCanvas(blob,rot,lado){let bm;try{bm=await createImageBitmap(blob,{imageOrientation:"from-image"})}catch(e){bm=await createImageBitmap(blob)}
+ let k=Math.min(4,lado/Math.max(bm.width,bm.height));if(bm.width*bm.height*k*k>16e6)k=Math.sqrt(16e6/(bm.width*bm.height));
+ const w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=document.createElement("canvas");c.width=rot%180?h:w;c.height=rot%180?w:h;
+ const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(bm,-w/2,-h/2,w,h);if(bm.close)bm.close();
+ x.setTransform(1,0,0,1,0,0);const im=x.getImageData(0,0,c.width,c.height),d=im.data,hs=new Uint32Array(256),n=d.length/4;
+ for(let i=0;i<d.length;i+=4){const g=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;d[i]=g;hs[g]++}
+ let lo=0,hi=255,a=0;while(lo<255&&(a+=hs[lo])<n*.02)lo++;a=0;while(hi>0&&(a+=hs[hi])<n*.02)hi--;const f=255/Math.max(1,hi-lo);
+ for(let i=0;i<d.length;i+=4){const g=Math.max(0,Math.min(255,(d[i]-lo)*f));d[i]=d[i+1]=d[i+2]=g}x.putImageData(im,0,0);return c}
+/* junta várias leituras: fica com o valor que mais se repete em cada campo */
+function votar(R,forn,txt){const v=k=>{const c=new Map();R.forEach(r=>{if(r[k]!=null&&r[k]!=="")c.set(r[k],(c.get(r[k])||0)+1)});let b=null,bn=0;c.forEach((n,x)=>{if(n>bn){b=x;bn=n}});return b};
+ const o={esp:v("esp"),real:v("real"),tol:v("tol"),lote:v("lote"),classe:null,fonte:null};
+ const ce=R.filter(r=>r.fonte=="etiqueta");if(ce.length){const c=new Map();ce.forEach(r=>c.set(r.classe,(c.get(r.classe)||0)+1));o.classe=[...c].sort((a,b)=>b[1]-a[1])[0][0];o.fonte="etiqueta"}
+ /* campos que só aparecem cruzando as passadas (ex.: nominal numa, real noutra) */
+ if(txt&&txt.length>1){const c=lerTexto(txt.join("\n"),forn);["esp","tol","lote"].forEach(k=>{if(o[k]==null&&c[k]!=null)o[k]=c[k]});
+  if(o.real==null&&o.esp!=null){const c2=lerTexto(txt.join("\n")+"\n"+String(o.esp).replace(".",",")+" MM",forn);if(c2.real!=null&&Math.abs(c2.real-o.esp)<=Math.max(2*(o.tol||CLS_TOL),o.esp*0.02))o.real=c2.real}
+  if(!o.classe&&c.fonte=="etiqueta"){o.classe=c.classe;o.fonte="etiqueta"}}
+ if(!o.classe&&o.esp!=null&&o.real!=null){o.classe=classePor(o.esp,o.real,o.tol);o.fonte="calculada"}
+ o.n=(o.esp!=null)+(o.classe!=null)+(o.lote!=null)+(o.real!=null);return o}
+/* lê uma foto em várias passadas (tamanhos e modos diferentes) e, se nada aparecer, girada (etiqueta de lado) */
+function ocrFoto(blob,forn,st){const job=OCRQ.then(async()=>{st&&st(OCRW?"Lendo a etiqueta...":"Preparando o leitor de etiquetas (só na 1ª vez)...");const w=await ocrWorker();
+ let nat=2000;try{const bm=await createImageBitmap(blob);nat=Math.max(bm.width,bm.height);if(bm.close)bm.close()}catch(e){}
+ const L1=nat>=1800?nat:2600,L2=L1==nat?Math.min(4000,Math.round(nat*1.5)):4000;
+ const P=[[0,L1,"3"],[0,L1,"11"],[0,L2,"3"],[0,L2,"11"],[90,2600,"3"],[270,2600,"3"]],R=[],txt=[];let conf=0,o=null;
+ for(let i=0;i<P.length;i++){const [rot,lado,psm]=P[i];if(rot&&R.some(r=>r.esp!=null||r.lote||r.real!=null))break;
+  st&&st(rot?"Etiqueta de lado? Girando a foto...":`Lendo a etiqueta (${i+1}/4)...`);
+  await w.setParameters({tessedit_pageseg_mode:psm});const {data}=await w.recognize(await imgCanvas(blob,rot,lado));
+  R.push(lerTexto(data.text,forn));txt.push(data.text);conf=Math.max(conf,data.confidence||0);
+  o=votar(R,forn,txt);if(o.esp!=null&&o.lote&&o.classe&&(forn!="Xiamen"||o.real!=null)&&R.length>=2)break}
+ o=o||votar(R,forn,txt);o.texto=txt.join("\n---\n");o.conf=Math.round(conf);return o});OCRQ=job.catch(()=>{});return job}
 const ESPQ={};
 function espSalvar(id,b,campos){const k=espK(id,b);return ESPQ[k]=(ESPQ[k]||Promise.resolve()).catch(()=>{}).then(()=>espSalvar0(id,b,campos))}
 async function espSalvar0(id,b,campos){const k=espK(id,b),old=ESP[k]||{};
- const row={recebimento_id:id,bobina:b,classe:old.classe??null,espessura_mm:old.espessura_mm??null,lote:old.lote??null,origem:old.origem||"ocr",confianca:old.confianca??null,texto_ocr:old.texto_ocr??null,evidencia_tipo:old.evidencia_tipo??null,...campos,atualizado_por:nomeU(),atualizado_em:new Date().toISOString()};
- const {data,error}=await sb.from(TX).upsert(row,{onConflict:"recebimento_id,bobina"}).select().single();
- if(error){if(espFalta(error))ESPOK=false;throw error}ESPOK=true;ESP[k]=data;return data}
+ const row={recebimento_id:id,bobina:b,classe:old.classe??null,espessura_mm:old.espessura_mm??null,lote:old.lote??null,origem:old.origem||"ocr",confianca:old.confianca??null,texto_ocr:old.texto_ocr??null,evidencia_tipo:old.evidencia_tipo??null,
+  ...(ESPV2!==false?{espessura_real_mm:old.espessura_real_mm??null,tolerancia_mm:old.tolerancia_mm??null,classe_fonte:old.classe_fonte??null}:{}),...campos,atualizado_por:nomeU(),atualizado_em:new Date().toISOString()};
+ if(ESPV2===false)ESPV2C.forEach(c=>delete row[c]);
+ let {data,error}=await sb.from(TX).upsert(row,{onConflict:"recebimento_id,bobina"}).select().single();
+ if(error&&(String(error.code)=="PGRST204"||String(error.code)=="42703")&&ESPV2C.some(c=>String(error.message).includes(c))){ESPV2=false;ESPV2C.forEach(c=>delete row[c]);({data,error}=await sb.from(TX).upsert(row,{onConflict:"recebimento_id,bobina"}).select().single())}
+ if(error){if(espFalta(error))ESPOK=false;throw error}ESPOK=true;if(ESPV2==null&&data&&"espessura_real_mm" in data)ESPV2=true;ESP[k]=data;return data}
+/* recalcula a classe quando ela não veio impressa (ex.: Xiamen): pela espessura real × nominal */
+function espClasseAuto(x){if(x.classe_fonte=="etiqueta"||x.classe_fonte=="manual")return {};const c=classePor(x.espessura_mm==null?null:+x.espessura_mm,x.espessura_real_mm==null?null:+x.espessura_real_mm,x.tolerancia_mm==null?null:+x.tolerancia_mm);return c?{classe:c,classe_fonte:"calculada"}:{}}
 /* lê uma foto da etiqueta e preenche a bobina (não sobrescreve o que uma pessoa já conferiu) */
-async function espAuto(id,b,tipo,blob,redraw,force){const k=espK(id,b);
+async function espAuto(id,b,tipo,blob,redraw,force,forn){const k=espK(id,b);
  if(!force&&ESP[k]&&ESP[k].origem=="manual")return;
  if(ESPOK===false){ESPST[k]={s:"er",m:"Controle de espessura ainda não ativado no banco (rodar supabase/espessura.sql)."};return redraw()}
  ESPST[k]={s:"lendo",m:"Lendo a etiqueta..."};redraw();
- try{const p=await ocrFoto(blob,m=>{ESPST[k]={s:"lendo",m};redraw()});
+ try{const p=await ocrFoto(blob,forn,m=>{ESPST[k]={s:"lendo",m};redraw()});
   if(!force&&ESP[k]&&ESP[k].origem=="manual"){delete ESPST[k];return redraw()}
   const cur=force?{}:ESP[k]||{},same=!cur.evidencia_tipo||cur.evidencia_tipo==tipo,pk=(n,o)=>same?(n??o??null):(o??n??null);
   if(!p.n){ESPST[k]={s:"nada",m:espTem(cur)?"Nesta foto não deu para ler; mantive os valores já lidos.":"Não consegui ler a etiqueta nesta foto. Preencha abaixo ou tire a foto da etiqueta mais de perto, reta e sem reflexo."};return redraw()}
   ESPST[k]={s:"salvando",m:"Salvando..."};redraw();
-  await espSalvar(id,b,{classe:pk(p.classe,cur.classe),espessura_mm:pk(p.esp,cur.espessura_mm),lote:pk(p.lote,cur.lote),origem:"ocr",confianca:p.conf,
-   texto_ocr:((same||!cur.texto_ocr?"":cur.texto_ocr+"\n---\n")+p.texto).slice(0,4000),evidencia_tipo:same?tipo:cur.evidencia_tipo});
-  const x=ESP[k];ESPST[k]={s:"ok",m:"Lido automaticamente"+(x.espessura_mm==null||!x.classe||!x.lote?" (faltou "+[x.classe?"":"classe",x.espessura_mm!=null?"":"espessura",x.lote?"":"lote"].filter(Boolean).join(", ")+": complete abaixo)":"")+". Confira com a etiqueta."}
+  const x={espessura_mm:pk(p.esp,cur.espessura_mm),espessura_real_mm:pk(p.real,cur.espessura_real_mm),tolerancia_mm:pk(p.tol,cur.tolerancia_mm),lote:pk(p.lote,cur.lote)};
+  if(p.fonte=="etiqueta"&&(same||cur.classe_fonte!="etiqueta")){x.classe=p.classe;x.classe_fonte="etiqueta"}
+  else if(cur.classe_fonte=="etiqueta"){x.classe=cur.classe;x.classe_fonte="etiqueta"}
+  else{x.classe=null;x.classe_fonte=null;Object.assign(x,espClasseAuto(x))}
+  await espSalvar(id,b,{...x,origem:"ocr",confianca:p.conf,texto_ocr:((same||!cur.texto_ocr?"":cur.texto_ocr+"\n---\n")+p.texto).slice(0,6000),evidencia_tipo:same?tipo:cur.evidencia_tipo});
+  const y=ESP[k],falta=[y.classe?"":"classe",y.espessura_mm!=null?"":"espessura",forn=="Xiamen"&&y.espessura_real_mm==null&&ESPV2!==false?"espessura real":"",y.lote?"":"lote"].filter(Boolean);
+  ESPST[k]={s:"ok",m:"Lido automaticamente"+(falta.length?" (faltou "+falta.join(", ")+": complete abaixo)":"")+". Confira com a etiqueta."}
  }catch(x){ESPST[k]={s:"er",m:ESPOK===false?"Controle de espessura ainda não ativado no banco (rodar supabase/espessura.sql).":"Não consegui ler/salvar: "+(x.message||x)}}
  redraw()}
-async function espLer(id,b,fotos,redraw,force){for(let i=0;i<fotos.length;i++){await espAuto(id,b,fotos[i].tipo,fotos[i].blob,redraw,force&&i==0);const x=ESP[espK(id,b)];if(x&&x.espessura_mm!=null&&x.classe&&x.lote)break}}
+async function espLer(id,b,fotos,redraw,force,forn){for(let i=0;i<fotos.length;i++){await espAuto(id,b,fotos[i].tipo,fotos[i].blob,redraw,force&&i==0,forn);const x=ESP[espK(id,b)];if(x&&x.espessura_mm!=null&&x.classe&&x.lote)break}}
 /* fotos da etiqueta de uma bobina: a do aparelho (se ainda estiver aqui) ou a da nuvem */
 async function espFotos(id,b){const tp=espTipos(b),out=[];let ev=null;
  for(const t of tp){let blob=null;const pv=PREV[id+"|"+t];if(pv){try{blob=await (await fetch(pv)).blob()}catch(e){}}
@@ -1116,38 +1178,41 @@ async function espFotos(id,b){const tp=espTipos(b),out=[];let ev=null;
    const e=ev.find(x=>x.tipo_evidencia==t);if(e){const {data:d}=await sb.storage.from(B).download(e.storage_path);if(d)blob=d}}
   if(blob)out.push({tipo:t,blob})}
  return out}
-async function espLerNuvem(id,b,redraw){const k=espK(id,b);ESPST[k]={s:"lendo",m:"Buscando a foto da etiqueta..."};redraw();
- try{const f=await espFotos(id,b);if(!f.length){ESPST[k]={s:"nada",m:"Ainda não há foto da etiqueta desta bobina."};return redraw()}await espLer(id,b,f,redraw,1)}
+async function espLerNuvem(id,b,redraw,forn){const k=espK(id,b);ESPST[k]={s:"lendo",m:"Buscando a foto da etiqueta..."};redraw();
+ try{const f=await espFotos(id,b);if(!f.length){ESPST[k]={s:"nada",m:"Ainda não há foto da etiqueta desta bobina."};return redraw()}await espLer(id,b,f,redraw,1,forn)}
  catch(x){ESPST[k]={s:"er",m:"Não consegui ler: "+(x.message||x)};redraw()}}
 /* cartão de uma bobina (tela do recebimento e detalhe) */
-function espCard(id,b){const k=espK(id,b),x=ESP[k]||{},st=ESPST[k]||{},conf=x.origem=="manual",ld=/lendo|salvando/.test(st.s||"");
+const espNum=v=>v==null||v===""?"":(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:4});
+function espCard(id,b){const k=espK(id,b),x=ESP[k]||{},st=ESPST[k]||{},conf=x.origem=="manual",ld=/lendo|salvando/.test(st.s||""),v2=ESPV2!==false;
  const tag=ld?`<span class="etag ld"><i class="spin"></i>${esc(st.m)}</span>`:espTem(x)?(conf?'<span class="etag ok">✓ Conferido</span>':`<span class="etag ocr">Lido da etiqueta${x.confianca!=null?" · "+Math.round(x.confianca)+"%":""}</span>`):'<span class="etag">Sem leitura</span>';
+ const fc=x.classe_fonte=="calculada"?"calculada pela espessura real":x.classe_fonte=="etiqueta"?"impressa na etiqueta":x.classe_fonte=="manual"?"informada manualmente":"";
  return `<div class="espc" data-ek="${esc(k)}"><div class="eh"><b>📏 Espessura · bobina ${b}</b>${tag}</div>
- <div class="espg"><div class="f">Classe<div class="seg ecl">${["L","M","H"].map(c=>`<button type="button" data-ec="${c}" class="${x.classe==c?"on":""}">${c}</button>`).join("")}</div></div>
- <label class="f">Espessura (mm)<input data-ee="espessura_mm" inputmode="decimal" placeholder="ex.: 0,30" value="${x.espessura_mm!=null?mm(x.espessura_mm,0):""}"></label>
- <label class="f">Lote (Coil No.)<input data-ee="lote" placeholder="nº do lote" autocapitalize="characters" value="${esc(x.lote||"")}"></label></div>
+ <div class="espg${v2?" v2":""}"><div class="f">Classe<div class="seg ecl">${["L","M","H"].map(c=>`<button type="button" data-ec="${c}" class="${x.classe==c?"on":""}">${c}</button>`).join("")}</div>${fc?`<small class="hint">${fc}</small>`:""}</div>
+ <label class="f">Espessura nominal (mm)<input data-ee="espessura_mm" inputmode="decimal" placeholder="ex.: 0,253" value="${espNum(x.espessura_mm)}">${x.tolerancia_mm!=null?`<small class="hint">tolerância ± ${espNum(x.tolerancia_mm)}</small>`:""}</label>
+ ${v2?`<label class="f">Espessura real (mm)<input data-ee="espessura_real_mm" inputmode="decimal" placeholder="ex.: 0,2535" value="${espNum(x.espessura_real_mm)}">${x.espessura_real_mm!=null&&x.espessura_mm!=null?`<small class="hint">desvio ${(x.espessura_real_mm-x.espessura_mm>=0?"+":"")+espNum(+(x.espessura_real_mm-x.espessura_mm).toFixed(4))} mm</small>`:""}</label>`:""}
+ <label class="f">Lote (Coil / Lot No.)<input data-ee="lote" placeholder="nº do lote" autocapitalize="characters" value="${esc(x.lote||"")}"></label></div>
  ${!ld&&st.m?`<div class="st ${st.s=="er"||st.s=="nada"?"er":""}">${esc(st.m)}</div>`:""}
  <div class="eb">${espTem(x)&&!conf&&!ld?'<button type="button" class="btn ok sm" data-eok>✓ Conferi, está correto</button>':""}<button type="button" class="btn ghost sm" data-eler ${ld?"disabled":""}>🔍 ${espTem(x)?"Ler a etiqueta de novo":"Ler etiqueta da foto"}</button></div></div>`}
-function espDraw(el,id,bobs,redraw){if(!el)return;if(el.contains(document.activeElement)&&document.activeElement.tagName=="INPUT")return;
+function espDraw(el,id,bobs,redraw,forn){if(!el)return;if(el.contains(document.activeElement)&&document.activeElement.tagName=="INPUT")return;
  const h=ESPOK===false?'<div class="espc off">📏 <b>Controle de espessura</b> ainda não ativado no banco. O administrador precisa rodar <b>supabase/espessura.sql</b> no Supabase.</div>':bobs.map(b=>espCard(id,b)).join("");
  if(el._h===h)return;el._h=h;el.innerHTML=h;
  el.querySelectorAll("[data-ek]").forEach(c=>{const [rid,bs]=c.dataset.ek.split("|"),b=+bs,k=c.dataset.ek;
   const salva=async(campos,msg)=>{try{await espSalvar(rid,b,campos);ESPST[k]={s:"ok",m:msg||"✓ Salvo e marcado como conferido."}}catch(x){ESPST[k]={s:"er",m:"Não salvou: "+(x.message||x)}}el._h=null;redraw()};
-  c.querySelectorAll("[data-ec]").forEach(bt=>bt.onclick=()=>salva({classe:(ESP[k]||{}).classe==bt.dataset.ec?null:bt.dataset.ec,origem:"manual"}));
-  c.querySelectorAll("[data-ee]").forEach(i=>i.onchange=()=>{let v=i.value.trim();
-   if(i.dataset.ee=="espessura_mm"){if(v==""){v=null}else{v=parseFloat(v.replace(",","."));if(!(v>0&&v<50)){ESPST[k]={s:"er",m:"Espessura inválida. Use o formato 0,30"};el._h=null;return redraw()}}}else v=v.toUpperCase()||null;
-   salva({[i.dataset.ee]:v,origem:"manual"})});
+  c.querySelectorAll("[data-ec]").forEach(bt=>bt.onclick=()=>{const cur=ESP[k]||{},off=cur.classe==bt.dataset.ec;salva({classe:off?null:bt.dataset.ec,classe_fonte:off?null:"manual",origem:"manual"})});
+  c.querySelectorAll("[data-ee]").forEach(i=>i.onchange=()=>{let v=i.value.trim();const f=i.dataset.ee;
+   if(f!="lote"){if(v==""){v=null}else{v=parseFloat(v.replace(/\./g,"").replace(",",".")) ;if(!/,/.test(i.value))v=parseFloat(i.value.trim());if(!(v>0&&v<50)){ESPST[k]={s:"er",m:"Espessura inválida. Use o formato 0,253"};el._h=null;return redraw()}}}else v=v.toUpperCase()||null;
+   const campos={[f]:v,origem:"manual"};if(f!="lote")Object.assign(campos,espClasseAuto({...(ESP[k]||{}),...campos}));salva(campos)});
   const ok=c.querySelector("[data-eok]");if(ok)ok.onclick=()=>salva({origem:"manual"},"✓ Conferido.");
-  c.querySelector("[data-eler]").onclick=()=>espLerNuvem(rid,b,()=>{el._h=null;redraw()})})}
+  c.querySelector("[data-eler]").onclick=()=>espLerNuvem(rid,b,()=>{el._h=null;redraw()},forn)})}
 /* tela do recebimento */
-function espTela(){if(!R)return;espDraw($("#esp1"),R.id,[1],espTela);if(R.tem_bobina2===true)espDraw($("#esp2"),R.id,[2],espTela);else{$("#esp2").innerHTML="";$("#esp2")._h=""}if(typeof sum=="function"&&!$("#rec").hidden)sum()}
-const espResumo=(r,b)=>{const x=ESP[espK(r.id,b)];return espTem(x)?[x.classe?"classe "+x.classe:"",x.espessura_mm!=null?mm(x.espessura_mm):"",x.lote?"lote "+x.lote:""].filter(Boolean).join(" · "):""};
+function espTela(){if(!R)return;espDraw($("#esp1"),R.id,[1],espTela,R.fornecedor);if(R.tem_bobina2===true)espDraw($("#esp2"),R.id,[2],espTela,R.fornecedor);else{$("#esp2").innerHTML="";$("#esp2")._h=""}if(typeof sum=="function"&&!$("#rec").hidden)sum()}
+const espResumo=(r,b)=>{const x=ESP[espK(r.id,b)];return espTem(x)?[x.classe?"classe "+x.classe:"",x.espessura_mm!=null?mm(x.espessura_mm):"",x.espessura_real_mm!=null?"real "+mm(x.espessura_real_mm):"",x.lote?"lote "+x.lote:""].filter(Boolean).join(" · "):""};
 const espTxt=r=>ESPOK?espNB(r).filter(b=>espTem(ESP[espK(r.id,b)])).map(b=>"📏 Bobina "+b+": "+espResumo(r,b)):[];
 /* ---- KPI no Painel ---- */
 const ECOR={L:"#B7A6DE",M:"#7A5BC4",H:"#43237F"};
 const espBobs=L=>L.flatMap(r=>espNB(r).map(b=>({r,b,x:ESP[espK(r.id,b)]||null})));
-function espStats(B){const lid=B.filter(p=>espTem(p.x)),e=lid.map(p=>p.x.espessura_mm).filter(v=>v!=null).map(Number),cl={L:0,M:0,H:0};lid.forEach(p=>{if(cl[p.x.classe]!=null)cl[p.x.classe]++});
- return {n:B.length,lid:lid.length,conf:lid.filter(p=>p.x.origem=="manual").length,e,med:e.length?e.reduce((s,v)=>s+v,0)/e.length:null,min:e.length?Math.min(...e):null,max:e.length?Math.max(...e):null,cl,ncl:cl.L+cl.M+cl.H}}
+function espStats(B){const lid=B.filter(p=>espTem(p.x)),e=lid.map(p=>p.x.espessura_mm).filter(v=>v!=null).map(Number),cl={L:0,M:0,H:0};lid.forEach(p=>{if(cl[p.x.classe]!=null)cl[p.x.classe]++});const rl=lid.map(p=>p.x.espessura_real_mm).filter(v=>v!=null).map(Number),dv=lid.filter(p=>p.x.espessura_real_mm!=null&&p.x.espessura_mm!=null).map(p=>p.x.espessura_real_mm-p.x.espessura_mm);
+ return {n:B.length,lid:lid.length,conf:lid.filter(p=>p.x.origem=="manual").length,e,med:e.length?e.reduce((s,v)=>s+v,0)/e.length:null,min:e.length?Math.min(...e):null,max:e.length?Math.max(...e):null,cl,ncl:cl.L+cl.M+cl.H,rmed:rl.length?rl.reduce((s,v)=>s+v,0)/rl.length:null,nreal:rl.length,dmed:dv.length?dv.reduce((s,v)=>s+v,0)/dv.length:null}}
 const espBarra=cl=>{const t=cl.L+cl.M+cl.H;return t?`<div class="ebar">${["L","M","H"].map(c=>cl[c]?`<i style="flex:${cl[c]};background:${ECOR[c]}" title="${c}: ${cl[c]}">${cl[c]/t>=.12?c+" "+Math.round(cl[c]/t*100)+"%":""}</i>`:"").join("")}</div>`:'<div class="ebar vz"><i>sem classe lida</i></div>'};
 async function espDash(){const el=$("#g_es");if(!el)return;if(ESPOK==null)el.innerHTML='<div class="vazio">Carregando...</div>';
  await espCarregar();if(ESPOK===false){el.innerHTML='<div class="vazio">⚠️ Ainda não ativado no banco: o administrador precisa rodar <b>supabase/espessura.sql</b> no Supabase (SQL Editor → colar → Run).</div>';return}
@@ -1159,7 +1224,7 @@ async function espDash(){const el=$("#g_es");if(!el)return;if(ESPOK==null)el.inn
  /* mesma nota fiscal com espessuras/classes diferentes = vale conferir */
  const nf={};B.forEach(p=>{if(!espTem(p.x)||!p.r.nota_fiscal)return;const g=nf[p.r.nota_fiscal]=nf[p.r.nota_fiscal]||new Set();g.add((p.x.classe||"?")+"|"+(p.x.espessura_mm??"?"))});
  const div=Object.entries(nf).filter(([,s])=>s.size>1).map(([k])=>k),top=K.ncl?Object.entries(K.cl).sort((a,b)=>b[1]-a[1])[0]:null;
- el.innerHTML=`<div class="kpis ek"><div><span>Bobinas com leitura</span><b>${K.lid}/${K.n}</b><small>${pct(K.lid,K.n,0)} de cobertura</small></div><div><span>Espessura média</span><b>${K.med==null?"—":mm(K.med)}</b><small>${K.min==null?"sem leitura":"faixa "+mm(K.min,0)+" a "+mm(K.max)}</small></div><div><span>Classe predominante</span><b>${top?top[0]:"—"}</b><small>L ${K.cl.L} · M ${K.cl.M} · H ${K.cl.H}</small></div><div><span>Conferidas</span><b>${K.conf}</b><small>${K.lid-K.conf} aguardando conferência</small></div></div>
+ el.innerHTML=`<div class="kpis ek"><div><span>Bobinas com leitura</span><b>${K.lid}/${K.n}</b><small>${pct(K.lid,K.n,0)} de cobertura</small></div><div><span>Espessura média</span><b>${K.med==null?"—":mm(K.med)}</b><small>${K.min==null?"sem leitura":"nominal · faixa "+mm(K.min,0)+" a "+mm(K.max)}${K.dmed!=null?`<br>real ${K.dmed>=0?"+":""}${espNum(+K.dmed.toFixed(4))} mm em média (${K.nreal} bob.)`:""}</small></div><div><span>Classe predominante</span><b>${top?top[0]:"—"}</b><small>L ${K.cl.L} · M ${K.cl.M} · H ${K.cl.H}</small></div><div><span>Conferidas</span><b>${K.conf}</b><small>${K.lid-K.conf} aguardando conferência</small></div></div>
   <div class="egrid"><div><h4>Classificação L · M · H</h4><div class="eleg">${["L","M","H"].map(c=>`<span><i style="background:${ECOR[c]}"></i>${c}</span>`).join("")}</div>
    <div class="erow"><span>Todos</span>${espBarra(K.cl)}<b>${K.ncl}</b></div>${fs.map(({f,S})=>`<div class="erow"><span>${fdot(f)}${f}</span>${espBarra(S.cl)}<b>${S.ncl}</b></div>`).join("")}</div>
    <div><h4>Espessura nominal <small>bobinas por espessura</small></h4>${dv.length?`<div class="hb">${dv.slice(0,8).map(([k,v])=>`<button type="button" tabindex="-1"><span>${k}</span><b>${v.n} bob.<small class="ecls"> ${["L","M","H"].filter(c=>v.cl[c]).map(c=>c+" "+v.cl[c]).join(" · ")}</small></b><i><u style="width:${v.n/dmx*100}%;background:${ECOR.M}"></u></i></button>`).join("")}</div>`:'<div class="vazio">Nenhuma espessura lida ainda.</div>'}</div></div>
@@ -1171,7 +1236,7 @@ async function espLerPendentes(){if(ESPRUN){ESPRUN.stop=1;return}await espCarreg
  const P=espBobs(DD.filter(r=>r.status=="CONCLUIDO")).filter(p=>!espTem(p.x)&&!(p.x&&p.x.origem=="manual"));if(!P.length)return toast("Todas as bobinas do período já têm leitura.");
  if(P.length>30&&!confirm(`Ler ${P.length} etiquetas agora? Leva cerca de ${Math.ceil(P.length*8/60)} min (melhor no computador). Pode parar a qualquer momento.`))return;
  ESPRUN={stop:0};let i=0,ok=0;const upd=t=>$$(".espbt").forEach(b=>b.textContent=t||`⏹ Parar (${i}/${P.length} · ${ok} lidas)`);upd();
- try{for(const p of P){if(ESPRUN.stop)break;i++;upd();try{const f=await espFotos(p.r.id,p.b);if(f.length){await espLer(p.r.id,p.b,f,()=>{});if(espTem(ESP[espK(p.r.id,p.b)]))ok++}}catch(e){console.warn("Etiqueta",p.r.codigo_recebimento,e)}upd()}}
+ try{for(const p of P){if(ESPRUN.stop)break;i++;upd();try{const f=await espFotos(p.r.id,p.b);if(f.length){await espLer(p.r.id,p.b,f,()=>{},0,p.r.fornecedor);if(espTem(ESP[espK(p.r.id,p.b)]))ok++}}catch(e){console.warn("Etiqueta",p.r.codigo_recebimento,e)}upd()}}
  finally{const st=ESPRUN&&ESPRUN.stop;ESPRUN=null;toast(`📏 ${ok} de ${i} etiqueta(s) lida(s)${st?" (parado)":""}. Confira os valores em "Leituras por bobina".`);espDash();if(!$("#vw").hidden&&$("#esl"))espLista()}}
 /* tela "Leituras por bobina" */
 let ESPF="";
@@ -1188,11 +1253,11 @@ function espLista(){const el=$("#esl");if(!el)return;if(ESPOK===false){el.innerH
  const q=($("#esq")?$("#esq").value:"").trim().toLowerCase();
  let B=espBobs(DD.filter(r=>r.status=="CONCLUIDO")).filter(p=>!ESPF||(ESPF=="sem"?!espTem(p.x):ESPF=="ocr"?espTem(p.x)&&p.x.origem!="manual":ESPF=="manual"?espTem(p.x)&&p.x.origem=="manual":p.x&&p.x.classe==ESPF));
  if(q)B=B.filter(p=>[p.r.codigo_recebimento,p.r.nota_fiscal,p.r.fornecedor,p.x&&p.x.lote,p.x&&p.x.classe,p.x&&mm(p.x.espessura_mm),dt(p.r.data_hora)].join(" ").toLowerCase().includes(q));
- el.innerHTML=B.length?`<div class="tw"><table class="et esl"><thead><tr><th>Recebimento</th><th>NF</th><th>Fornecedor</th><th class="n">Bob.</th><th>Classe</th><th class="n">Espessura</th><th>Lote (Coil No.)</th><th>Situação</th></tr></thead><tbody>${B.map(p=>{const x=p.x||{};return `<tr data-id="${esc(p.r.id)}"><td><b>${esc(p.r.codigo_recebimento)}</b><small>${dt(p.r.data_hora)}</small></td><td>${esc(p.r.nota_fiscal||"—")}</td><td>${FORN[p.r.fornecedor]?fdot(p.r.fornecedor)+p.r.fornecedor:"—"}</td><td class="n">${p.b}</td><td>${x.classe?`<span class="ecb" style="background:${ECOR[x.classe]}">${x.classe}</span>`:"—"}</td><td class="n">${x.espessura_mm!=null?mm(x.espessura_mm):"—"}</td><td>${esc(x.lote||"—")}</td><td>${!espTem(x)?'<span class="etag">Sem leitura</span>':x.origem=="manual"?'<span class="etag ok">Conferido</span>':'<span class="etag ocr">A conferir</span>'}</td></tr>`}).join("")}</tbody></table></div><p class="hint">Toque numa linha para abrir o recebimento, ver a foto da etiqueta e corrigir.</p>`:'<div class="vazio">Nenhuma bobina neste filtro.</div>';
+ el.innerHTML=B.length?`<div class="tw"><table class="et esl"><thead><tr><th>Recebimento</th><th>NF</th><th>Fornecedor</th><th class="n">Bob.</th><th>Classe</th><th class="n">Nominal</th><th class="n">Real</th><th>Lote</th><th>Situação</th></tr></thead><tbody>${B.map(p=>{const x=p.x||{};return `<tr data-id="${esc(p.r.id)}"><td><b>${esc(p.r.codigo_recebimento)}</b><small>${dt(p.r.data_hora)}</small></td><td>${esc(p.r.nota_fiscal||"—")}</td><td>${FORN[p.r.fornecedor]?fdot(p.r.fornecedor)+p.r.fornecedor:"—"}</td><td class="n">${p.b}</td><td>${x.classe?`<span class="ecb" style="background:${ECOR[x.classe]}" title="${x.classe_fonte=="calculada"?"calculada pela espessura real":""}">${x.classe}${x.classe_fonte=="calculada"?"*":""}</span>`:"—"}</td><td class="n">${x.espessura_mm!=null?mm(x.espessura_mm):"—"}</td><td class="n">${x.espessura_real_mm!=null?mm(x.espessura_real_mm):"—"}</td><td>${esc(x.lote||"—")}</td><td>${!espTem(x)?'<span class="etag">Sem leitura</span>':x.origem=="manual"?'<span class="etag ok">Conferido</span>':'<span class="etag ocr">A conferir</span>'}</td></tr>`}).join("")}</tbody></table></div><p class="hint">* classe calculada pela espessura real (a etiqueta não traz L/M/H). Toque numa linha para abrir o recebimento, ver a foto da etiqueta e corrigir.</p>`:'<div class="vazio">Nenhuma bobina neste filtro.</div>';
  el.querySelectorAll("tr[data-id]").forEach(t=>t.onclick=()=>ver(t.dataset.id))}
 function espCsv(){if(ESPOK===false)return toast("Controle de espessura ainda não ativado no banco.",1);const [a,b]=periodo(),B=espBobs(DD.filter(r=>r.status=="CONCLUIDO"));if(!B.length)return toast("Nenhuma bobina no período.",1);
- const L=[["Data do recebimento","Recebimento","Nota fiscal","Fornecedor","Embalagem","Bobina","Classe (L/M/H)","Espessura nominal (mm)","Lote (Coil No.)","Situação","Confiança da leitura (%)","Atualizado por","Atualizado em"],
-  ...B.map(({r,b,x})=>{x=x||{};return [dt(r.data_hora),r.codigo_recebimento,r.nota_fiscal,FORN[r.fornecedor]?r.fornecedor:"",FORN[r.fornecedor]?FORN[r.fornecedor].emb:"",b,x.classe,x.espessura_mm!=null?String(+x.espessura_mm).replace(".",","):"",x.lote,!espTem(x)?"Sem leitura":x.origem=="manual"?"Conferido":"Lido automaticamente",x.confianca!=null?Math.round(x.confianca):"",x.atualizado_por,x.atualizado_em?dt(x.atualizado_em):""]})];
+ const L=[["Data do recebimento","Recebimento","Nota fiscal","Fornecedor","Embalagem","Bobina","Classe (L/M/H)","Origem da classe","Espessura nominal (mm)","Tolerância (± mm)","Espessura real (mm)","Desvio real − nominal (mm)","Lote (Coil / Lot No.)","Situação","Confiança da leitura (%)","Atualizado por","Atualizado em"],
+  ...B.map(({r,b,x})=>{x=x||{};return [dt(r.data_hora),r.codigo_recebimento,r.nota_fiscal,FORN[r.fornecedor]?r.fornecedor:"",FORN[r.fornecedor]?FORN[r.fornecedor].emb:"",b,x.classe,{etiqueta:"Etiqueta",calculada:"Calculada (real × nominal)",manual:"Manual"}[x.classe_fonte]||"",x.espessura_mm!=null?String(+x.espessura_mm).replace(".",","):"",x.tolerancia_mm!=null?String(+x.tolerancia_mm).replace(".",","):"",x.espessura_real_mm!=null?String(+x.espessura_real_mm).replace(".",","):"",x.espessura_real_mm!=null&&x.espessura_mm!=null?String(+(x.espessura_real_mm-x.espessura_mm).toFixed(4)).replace(".",","):"",x.lote,!espTem(x)?"Sem leitura":x.origem=="manual"?"Conferido":"Lido automaticamente",x.confianca!=null?Math.round(x.confianca):"",x.atualizado_por,x.atualizado_em?dt(x.atualizado_em):""]})];
  const csv=L.map(l=>l.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),el=document.createElement("a");
  el.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));el.download=`espessura_${DFO?DFO.toLowerCase()+"_":""}${dia(a)}_a_${dia(new Date(b-1))}.csv`;
  document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),5000);toast("⬇ Planilha de espessura gerada")}

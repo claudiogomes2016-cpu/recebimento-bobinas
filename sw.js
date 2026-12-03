@@ -1,6 +1,6 @@
 /* Service worker do app Metal Chinês.
    A CADA ATUALIZAÇÃO no GitHub, aumente o número da VERSAO abaixo (v18 → v19 → v20...). */
-const VERSAO = "v49";
+const VERSAO = "v50";
 const CACHE = "metal-chines-" + VERSAO;
 const CDN = "metal-chines-cdn-1"; // bibliotecas com versão fixa (Supabase, leitor de etiquetas): não precisam baixar de novo a cada versão
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest",
