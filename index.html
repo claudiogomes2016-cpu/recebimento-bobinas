@@ -1073,7 +1073,7 @@ function lerTexto(t,forn){
  /* espessura nominal */
  let m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{2,4}) ?(?:[±%+*#]|\+\/?-) ?(0[.,]0\d{1,2})(?!\d)/); /* 0.253±0.003 */
  if(m&&ok(num(m[1]))){esp=num(m[1]);tol=num(m[2])}
- if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{3}) ?(?:[*X×#%¢]|4) ?(\d{3,4}[.,]\d) ?(?:[*X×#%¢] ?)?C?/);if(m&&ok(num(m[1])))esp=num(m[1])} /* 0.253*1729.8*C */
+ if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{3}) ?(?:[*X×#%¢]|4) ?(\d{3,4}[.,] ?\d) ?(?:[*X×#%¢] ?)?C?/);if(m&&ok(num(m[1])))esp=num(m[1])} /* 0.253*1729.8*C */
  if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{1,3}) ?(?:MM)? ?[*X×] ?\d{3,4}/);if(m&&ok(num(m[1])))esp=num(m[1])}
  if(esp==null){m=U.match(/(?:NOMINAL ?(?:GAUGE|THICK\w*)|(?<!ACTUAL )THICK\w*|THK|(?<!ACTUAL )GAUGE|ESPESSURA)[^\d\n]{0,25}(\d{1,2}[.,]\d{1,4})/);if(m&&ok(num(m[1])))esp=num(m[1])}
  if(esp==null){m=U.match(/(?<![\d.,])(\d{1,2}[.,]\d{1,3}) ?MM(?![A-Z])/);if(m&&ok(num(m[1])))esp=num(m[1])}
@@ -1095,6 +1095,9 @@ function lerTexto(t,forn){
  const fixY=x=>x.replace(/^V(?=\d{3})/,"Y"),cand=[];
  for(const x of U.matchAll(/(?<![A-Z0-9])([A-Z])(\d{3})(?:([A-Z])|11|1I|I1|IL|LL)(\d{5,6})(?![A-Z0-9])/g)){const v=fixY(x[1]+x[2]+(x[3]||"H")+x[4]);cand.push({v,p:x[4].length==5?3:1,i:x.index})} /* Y265H41500 (lote) / Y265H415002 (palete) */
  for(const x of U.matchAll(/(?<![A-Z0-9])([A-Z]\d{4,6}[A-Z][A-Z0-9]{1,5})(?![A-Z0-9])/g))cand.push({v:x[1],p:2,i:x.index}); /* E30043C0A1 */
+ /* Xiamen: a letra do lote às vezes sai como "1" (Y265141500); o nº do palete (Y265H415002) traz a mesma letra */
+ const pal=[...U.matchAll(/(?<![A-Z0-9])[YV](\d{3})([A-Z])(\d{6})(?![A-Z0-9])/g)];
+ for(const x of U.matchAll(/(?<![A-Z0-9])[YV](\d{3})[1I|L](\d{5})(?![A-Z0-9])/g)){const q=pal.find(y=>y[1]==x[1]&&y[3].slice(0,5)==x[2]);if(q)cand.push({v:"Y"+x[1]+q[2]+x[2],p:3,i:x.index})}
  const kw=U.search(/COIL ?N[O0]|C[O0]IL ?N|LOT ?N[O0]|BATCH ?N[O0]/);
  if(kw>=0)cand.forEach(c=>{if(Math.abs(c.i-kw)<160)c.p+=2});
  if(forn=="Xiamen")cand.forEach(c=>{if(/^Y\d{3}H\d{5}$/.test(c.v))c.p+=3;else if(/^[A-Z]\d{3}[A-Z]\d{6}$/.test(c.v))c.p=-9});const cand2=cand.filter(c=>c.p>0);cand.length=0;cand.push(...cand2);
@@ -1117,20 +1120,26 @@ async function imgCanvas(blob,rot,lado){let bm;try{bm=await createImageBitmap(bl
  let lo=0,hi=255,a=0;while(lo<255&&(a+=hs[lo])<n*.02)lo++;a=0;while(hi>0&&(a+=hs[hi])<n*.02)hi--;const f=255/Math.max(1,hi-lo);
  for(let i=0;i<d.length;i+=4){const g=Math.max(0,Math.min(255,(d[i]-lo)*f));d[i]=d[i+1]=d[i+2]=g}x.putImageData(im,0,0);return c}
 /* junta várias leituras: fica com o valor que mais se repete em cada campo */
-function votar(R,forn){const v=k=>{const c=new Map();R.forEach(r=>{if(r[k]!=null&&r[k]!=="")c.set(r[k],(c.get(r[k])||0)+1)});let b=null,bn=0;c.forEach((n,x)=>{if(n>bn){b=x;bn=n}});return b};
+function votar(R,forn,txt){const v=k=>{const c=new Map();R.forEach(r=>{if(r[k]!=null&&r[k]!=="")c.set(r[k],(c.get(r[k])||0)+1)});let b=null,bn=0;c.forEach((n,x)=>{if(n>bn){b=x;bn=n}});return b};
  const o={esp:v("esp"),real:v("real"),tol:v("tol"),lote:v("lote"),classe:null,fonte:null};
  const ce=R.filter(r=>r.fonte=="etiqueta");if(ce.length){const c=new Map();ce.forEach(r=>c.set(r.classe,(c.get(r.classe)||0)+1));o.classe=[...c].sort((a,b)=>b[1]-a[1])[0][0];o.fonte="etiqueta"}
- else if(o.esp!=null&&o.real!=null){o.classe=classePor(o.esp,o.real,o.tol);o.fonte="calculada"}
+ /* campos que só aparecem cruzando as passadas (ex.: nominal numa, real noutra) */
+ if(txt&&txt.length>1){const c=lerTexto(txt.join("\n"),forn);["esp","tol","lote"].forEach(k=>{if(o[k]==null&&c[k]!=null)o[k]=c[k]});
+  if(o.real==null&&o.esp!=null){const c2=lerTexto(txt.join("\n")+"\n"+String(o.esp).replace(".",",")+" MM",forn);if(c2.real!=null&&Math.abs(c2.real-o.esp)<=Math.max(2*(o.tol||CLS_TOL),o.esp*0.02))o.real=c2.real}
+  if(!o.classe&&c.fonte=="etiqueta"){o.classe=c.classe;o.fonte="etiqueta"}}
+ if(!o.classe&&o.esp!=null&&o.real!=null){o.classe=classePor(o.esp,o.real,o.tol);o.fonte="calculada"}
  o.n=(o.esp!=null)+(o.classe!=null)+(o.lote!=null)+(o.real!=null);return o}
 /* lê uma foto em várias passadas (tamanhos e modos diferentes) e, se nada aparecer, girada (etiqueta de lado) */
 function ocrFoto(blob,forn,st){const job=OCRQ.then(async()=>{st&&st(OCRW?"Lendo a etiqueta...":"Preparando o leitor de etiquetas (só na 1ª vez)...");const w=await ocrWorker();
- const P=[[0,2600,"3"],[0,2600,"11"],[0,4000,"3"],[0,4000,"11"],[90,2600,"3"],[270,2600,"3"]],R=[],txt=[];let conf=0,o=null;
+ let nat=2000;try{const bm=await createImageBitmap(blob);nat=Math.max(bm.width,bm.height);if(bm.close)bm.close()}catch(e){}
+ const L1=nat>=1800?nat:2600,L2=L1==nat?Math.min(4000,Math.round(nat*1.5)):4000;
+ const P=[[0,L1,"3"],[0,L1,"11"],[0,L2,"3"],[0,L2,"11"],[90,2600,"3"],[270,2600,"3"]],R=[],txt=[];let conf=0,o=null;
  for(let i=0;i<P.length;i++){const [rot,lado,psm]=P[i];if(rot&&R.some(r=>r.esp!=null||r.lote||r.real!=null))break;
   st&&st(rot?"Etiqueta de lado? Girando a foto...":`Lendo a etiqueta (${i+1}/4)...`);
   await w.setParameters({tessedit_pageseg_mode:psm});const {data}=await w.recognize(await imgCanvas(blob,rot,lado));
   R.push(lerTexto(data.text,forn));txt.push(data.text);conf=Math.max(conf,data.confidence||0);
-  o=votar(R,forn);if(o.esp!=null&&o.lote&&o.classe&&(forn!="Xiamen"||o.real!=null)&&R.length>=2)break}
- o=o||votar(R,forn);o.texto=txt.join("\n---\n");o.conf=Math.round(conf);return o});OCRQ=job.catch(()=>{});return job}
+  o=votar(R,forn,txt);if(o.esp!=null&&o.lote&&o.classe&&(forn!="Xiamen"||o.real!=null)&&R.length>=2)break}
+ o=o||votar(R,forn,txt);o.texto=txt.join("\n---\n");o.conf=Math.round(conf);return o});OCRQ=job.catch(()=>{});return job}
 const ESPQ={};
 function espSalvar(id,b,campos){const k=espK(id,b);return ESPQ[k]=(ESPQ[k]||Promise.resolve()).catch(()=>{}).then(()=>espSalvar0(id,b,campos))}
 async function espSalvar0(id,b,campos){const k=espK(id,b),old=ESP[k]||{};
